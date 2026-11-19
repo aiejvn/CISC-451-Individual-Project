@@ -5,15 +5,13 @@
 #   bash scripts/setup_remote.sh            # everything
 #   bash scripts/setup_remote.sh repos      # just clone external repos
 #
-# Steps (run individually by name): repos trust alfworld eai models
+# Steps (run individually by name): repos trust alfworld eai
 # Needs: git, conda (or mamba), CUDA driver. Set HF_TOKEN if models are gated.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 EXT="$ROOT/external"
 DATA="$ROOT/data"
-MODELS="${MODELS_DIR:-$ROOT/models}"
-BASE_MODEL="${BASE_MODEL:-Qwen/Qwen3-8B}"
 
 log() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 
@@ -33,11 +31,8 @@ step_repos() {
   git -C "$ROOT" submodule status
 }
 
-step_trust() {
-  log "TRUST training env (python 3.10, conda env: trust)"
-  make_env trust 3.10
-  (cd "$EXT/TRUST" && pip install -r requirements.txt)
-  conda deactivate
+step_trust() {  # env, CM2 data, cold-start + Qwen3-4B models, local configs
+  bash "$ROOT/scripts/setup_trust.sh"
 }
 
 step_alfworld() {
@@ -54,7 +49,10 @@ step_eai() {
   log "Embodied Agent Interface env + data (python 3.8, conda env: eai)"
   make_env eai 3.8
   pip install -e "$EXT/embodied-agent-interface"
-  pip install -U "huggingface_hub[cli]"
+  pip install -U "huggingface_hub[cli]" cmake
+  # Fast Downward planner for transition_modeling eval
+  (cd "$EXT/embodied-agent-interface/src/virtualhome_eval/simulation/evolving_graph/pddlgym_planners/FD" \
+    && CMAKE_POLICY_VERSION_MINIMUM=3.5 python build.py release -j"$(nproc)")
   hf download Inevitablevalor/EmbodiedAgentInterface --repo-type dataset \
     --local-dir "$DATA/eai"
   # BEHAVIOR evaluation additionally needs iGibson; opt in with EAI_BEHAVIOR=1.
@@ -66,17 +64,10 @@ step_eai() {
   conda deactivate
 }
 
-step_models() {
-  log "Downloading base model $BASE_MODEL"
-  conda activate trust
-  pip install -U "huggingface_hub[cli]"
-  hf download "$BASE_MODEL" --local-dir "$MODELS/$(basename "$BASE_MODEL")"
-  conda deactivate
-}
 
 steps=("$@")
-[ ${#steps[@]} -eq 0 ] && steps=(repos trust alfworld eai models)
+[ ${#steps[@]} -eq 0 ] && steps=(repos trust alfworld eai)
 for s in "${steps[@]}"; do "step_$s"; done
 
-log "Done. Next: fill in TRUST placeholders in external/TRUST/configs/train/ (see its README)."
+log "Done. Next: set label/judge endpoints, then: bash scripts/setup_trust.sh configs"
 echo "ALFWorld data: export ALFWORLD_DATA=$DATA/alfworld"

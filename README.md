@@ -2,23 +2,49 @@
 
 **Does Uncertainty-Aligned RL Transfer to Embodied Agents? Extending TRUST to Embodied Tool-Calling Decisions** (see `451-proposal.docx`)
 
+## Local setup (benchmarks only, no sudo/conda; needs `uv`, `g++`, `make`)
+
+```bash
+bash scripts/setup_local.sh   # creates .venv-eai (py3.8) and .venv-alfworld (py3.10), builds EAI's PDDL planner
+```
+
+The benchmarks need separate Pythons: EAI is pinned to 3.8 by iGibson (BEHAVIOR), while ALFWorld's PDDL games need `textworld>=1.6`, which requires 3.9+. TRUST training runs on the remote only.
+
+## Report
+
+`report/` holds the LaTeX milestone report (IEEEtran). Build with `make -C report` (Tectonic or latexmk), or open `report/main.tex` in VS Code with LaTeX Workshop for build-on-save and a PDF tab.
+
 ## Remote setup
 
 ```bash
 git clone --recurse-submodules <this repo> && cd CISC-451-Individual-Project
 bash scripts/setup_remote.sh                  # all steps
-bash scripts/setup_remote.sh repos alfworld   # or pick steps: repos trust alfworld eai models
+bash scripts/setup_remote.sh repos alfworld   # or pick steps: repos trust alfworld eai
 ```
 
 | Step | What it does | Conda env |
 |---|---|---|
 | `repos` | Initializes the `external/` submodules (TRUST, When2Call, ALFWorld, EAI) if not cloned recursively | – |
-| `trust` | Installs TRUST's training stack (VERL fork, sglang, torch 2.8) | `trust` (py3.10) |
+| `trust` | Runs `scripts/setup_trust.sh`: TRUST env, CM2 RL data, cold-start Qwen3-8B + Qwen3-4B-Thinking, local configs in `configs/trust/` | `trust` (py3.10) |
 | `alfworld` | Installs text-only ALFWorld, downloads data to `data/alfworld` | `alfworld` (py3.10) |
 | `eai` | Installs `eai-eval`, downloads the HF dataset to `data/eai` (`EAI_BEHAVIOR=1` also installs iGibson) | `eai` (py3.8) |
-| `models` | Downloads `$BASE_MODEL` (default `Qwen/Qwen3-8B`) to `models/` | `trust` |
 
-`data/` and `models/` are gitignored. After setup, fill in the placeholders in `external/TRUST/configs/train/` (label/judge endpoints, model paths, output dirs).
+`data/`, `models/`, `outputs/`, and the generated `configs/trust/` are gitignored.
+
+### TRUST
+
+`setup_trust.sh` rewrites upstream's hardcoded paths into `configs/trust/*.yaml`. Labeler/judge endpoints come from the environment; regenerate configs once they're set:
+
+```bash
+export LABEL_BASE_URL=... LABEL_API_KEY=... JUDGE_URL=.../v1/chat/completions JUDGE_API_KEY=...
+bash scripts/setup_trust.sh configs
+conda activate trust && cd external/TRUST
+bash run_job.sh train ../../configs/trust/v3_build_cm2_aug_balanced.yaml        # key-turn annotation + data
+bash run_job.sh train ../../configs/trust/when2call_full_no_neg_rollout.yaml    # v2 turn-level GRPO (4 GPUs)
+bash run_job.sh train ../../configs/trust/v3_train_cm2_aug_balanced_no_neg.yaml # v3 unified TRUST (8 GPUs)
+```
+
+Adjust GPU counts in `configs/trust/` to the machine. The released CM2 cold-start checkpoint (lr1e-5) differs from the unreleased one named in TRUST's config (lr1e-6).
 
 ---
 

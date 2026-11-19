@@ -225,3 +225,7 @@ models/
 outputs/
 checkpoints/
 wandb/
+
+# LaTeX build output
+report/build/
+configs/trust/
