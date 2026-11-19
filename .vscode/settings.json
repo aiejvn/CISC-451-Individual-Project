@@ -1,0 +1,22 @@
+{
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.recipes": [
+    { "name": "tectonic", "tools": ["tectonic"] },
+    { "name": "latexmk (pdflatex + bibtex)", "tools": ["latexmk"] }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "tectonic",
+      "command": "tectonic",
+      "args": ["-X", "compile", "%DOC_EXT%", "--outdir", "%OUTDIR%", "--keep-logs", "--synctex"]
+    },
+    {
+      "name": "latexmk",
+      "command": "latexmk",
+      "args": ["-pdf", "-bibtex", "-synctex=1", "-interaction=nonstopmode", "-file-line-error", "-outdir=%OUTDIR%", "%DOC%"]
+    }
+  ]
+}
