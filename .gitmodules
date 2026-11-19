@@ -1,0 +1,12 @@
+[submodule "external/TRUST"]
+	path = external/TRUST
+	url = https://github.com/yjzscode/TRUST
+[submodule "external/When2Call"]
+	path = external/When2Call
+	url = https://github.com/NVIDIA/When2Call
+[submodule "external/alfworld"]
+	path = external/alfworld
+	url = https://github.com/alfworld/alfworld
+[submodule "external/embodied-agent-interface"]
+	path = external/embodied-agent-interface
+	url = https://github.com/embodied-agent-interface/embodied-agent-interface

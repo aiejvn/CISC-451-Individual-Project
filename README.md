@@ -1,5 +1,29 @@
 # CISC-451-Individual-Project
 
+**Does Uncertainty-Aligned RL Transfer to Embodied Agents? Extending TRUST to Embodied Tool-Calling Decisions** (see `451-proposal.docx`)
+
+## Remote setup
+
+```bash
+git clone --recurse-submodules <this repo> && cd CISC-451-Individual-Project
+bash scripts/setup_remote.sh                  # all steps
+bash scripts/setup_remote.sh repos alfworld   # or pick steps: repos trust alfworld eai models
+```
+
+| Step | What it does | Conda env |
+|---|---|---|
+| `repos` | Initializes the `external/` submodules (TRUST, When2Call, ALFWorld, EAI) if not cloned recursively | – |
+| `trust` | Installs TRUST's training stack (VERL fork, sglang, torch 2.8) | `trust` (py3.10) |
+| `alfworld` | Installs text-only ALFWorld, downloads data to `data/alfworld` | `alfworld` (py3.10) |
+| `eai` | Installs `eai-eval`, downloads the HF dataset to `data/eai` (`EAI_BEHAVIOR=1` also installs iGibson) | `eai` (py3.8) |
+| `models` | Downloads `$BASE_MODEL` (default `Qwen/Qwen3-8B`) to `models/` | `trust` |
+
+`data/` and `models/` are gitignored. After setup, fill in the placeholders in `external/TRUST/configs/train/` (label/judge endpoints, model paths, output dirs).
+
+---
+
+## Proposal brainstorm notes
+
 Potential Proposals:
 
 ## Extending CoDial (lowest risk, lab already owns the moving parts: schema -> heterogeneous graph -> Colang, CoDial_free/structured, human-feedback loop, ACL 2026):
