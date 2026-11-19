@@ -2,49 +2,86 @@
 
 **Does Uncertainty-Aligned RL Transfer to Embodied Agents? Extending TRUST to Embodied Tool-Calling Decisions** (see `451-proposal.docx`)
 
-## Local setup (benchmarks only, no sudo/conda; needs `uv`, `g++`, `make`)
+## Layout
 
-```bash
-bash scripts/setup_local.sh   # creates .venv-eai (py3.8) and .venv-alfworld (py3.10), builds EAI's PDDL planner
-```
+| Path | Contents |
+|---|---|
+| `external/` | Submodules: `TRUST`, `When2Call`, `alfworld`, `embodied-agent-interface` |
+| `scripts/` | `setup_local.sh`, `setup_remote.sh`, `setup_trust.sh` |
+| `report/` | LaTeX milestone report (IEEEtran) |
+| `data/`, `models/`, `outputs/`, `configs/trust/` | Created by setup; gitignored |
 
-The benchmarks need separate Pythons: EAI is pinned to 3.8 by iGibson (BEHAVIOR), while ALFWorld's PDDL games need `textworld>=1.6`, which requires 3.9+. TRUST training runs on the remote only.
+## End-to-end setup
 
-## Report
-
-`report/` holds the LaTeX milestone report (IEEEtran). Build with `make -C report` (Tectonic or latexmk), or open `report/main.tex` in VS Code with LaTeX Workshop for build-on-save and a PDF tab.
-
-## Remote setup
+### 1. Clone
 
 ```bash
 git clone --recurse-submodules <this repo> && cd CISC-451-Individual-Project
+# already cloned without submodules: git submodule update --init
+```
+
+### 2. Local machine (benchmarks + report)
+
+Needs `uv`, `g++`, `make`. No sudo or conda.
+
+```bash
+bash scripts/setup_local.sh            # .venv-eai (py3.8) + .venv-alfworld (py3.10), builds EAI's PDDL planner
+
+# benchmark data
+ALFWORLD_DATA=data/alfworld .venv-alfworld/bin/alfworld-download
+.venv-eai/bin/hf download Inevitablevalor/EmbodiedAgentInterface --repo-type dataset --local-dir data/eai
+```
+
+The benchmarks need separate Pythons: EAI is pinned to 3.8 by iGibson (BEHAVIOR), while ALFWorld's PDDL games need `textworld>=1.6`, which requires 3.9+. iGibson itself is not installed locally, so BEHAVIOR eval runs on the remote; VirtualHome eval works locally.
+
+Report:
+
+```bash
+# one-time: install a TeX engine (either)
+curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh && mv tectonic ~/.local/bin/
+sudo apt install texlive-latex-extra texlive-publishers latexmk
+
+make -C report                         # -> report/build/main.pdf
+```
+
+For live preview, install the VS Code extension **LaTeX Workshop** (`james-yu.latex-workshop`); `.vscode/settings.json` builds on save and opens the PDF in a tab.
+
+### 3. Remote GPU machine (benchmarks + TRUST)
+
+Needs `git`, conda/mamba, CUDA. Set `HF_TOKEN` if a download is gated.
+
+```bash
 bash scripts/setup_remote.sh                  # all steps
-bash scripts/setup_remote.sh repos alfworld   # or pick steps: repos trust alfworld eai
+bash scripts/setup_remote.sh alfworld eai     # or pick steps: repos trust alfworld eai
 ```
 
 | Step | What it does | Conda env |
 |---|---|---|
-| `repos` | Initializes the `external/` submodules (TRUST, When2Call, ALFWorld, EAI) if not cloned recursively | – |
-| `trust` | Runs `scripts/setup_trust.sh`: TRUST env, CM2 RL data, cold-start Qwen3-8B + Qwen3-4B-Thinking, local configs in `configs/trust/` | `trust` (py3.10) |
-| `alfworld` | Installs text-only ALFWorld, downloads data to `data/alfworld` | `alfworld` (py3.10) |
-| `eai` | Installs `eai-eval`, downloads the HF dataset to `data/eai` (`EAI_BEHAVIOR=1` also installs iGibson) | `eai` (py3.8) |
+| `repos` | Initializes the `external/` submodules | – |
+| `trust` | Runs `setup_trust.sh`: env, CM2 RL data → `data/cm2`, cold-start Qwen3-8B + Qwen3-4B-Thinking → `models/`, configs → `configs/trust/` | `trust` (py3.10) |
+| `alfworld` | Text-only ALFWorld, data → `data/alfworld` | `alfworld` (py3.10) |
+| `eai` | `eai-eval` + PDDL planner, data → `data/eai` (`EAI_BEHAVIOR=1` also installs iGibson) | `eai` (py3.8) |
 
-`data/`, `models/`, `outputs/`, and the generated `configs/trust/` are gitignored.
+`setup_trust.sh` also runs on its own, with steps `env data models configs`.
 
-### TRUST
+### 4. Train TRUST (remote)
 
-`setup_trust.sh` rewrites upstream's hardcoded paths into `configs/trust/*.yaml`. Labeler/judge endpoints come from the environment; regenerate configs once they're set:
+TRUST needs two OpenAI-compatible LLM endpoints: a key-turn **labeler** (paper: Qwen3-235B-A22B / Qwen3-30B-A3B Instruct) and a rollout **judge** (Qwen3-30B-A3B Instruct). Set them, regenerate configs, then run the three stages:
 
 ```bash
 export LABEL_BASE_URL=... LABEL_API_KEY=... JUDGE_URL=.../v1/chat/completions JUDGE_API_KEY=...
-bash scripts/setup_trust.sh configs
+bash scripts/setup_trust.sh configs           # rewrites upstream paths + endpoints into configs/trust/
+
 conda activate trust && cd external/TRUST
 bash run_job.sh train ../../configs/trust/v3_build_cm2_aug_balanced.yaml        # key-turn annotation + data
 bash run_job.sh train ../../configs/trust/when2call_full_no_neg_rollout.yaml    # v2 turn-level GRPO (4 GPUs)
 bash run_job.sh train ../../configs/trust/v3_train_cm2_aug_balanced_no_neg.yaml # v3 unified TRUST (8 GPUs)
 ```
 
-Adjust GPU counts in `configs/trust/` to the machine. The released CM2 cold-start checkpoint (lr1e-5) differs from the unreleased one named in TRUST's config (lr1e-6).
+Notes:
+- GPU counts are upstream's; edit `NUM_GPUS`, `NUM_GPUS_PER_NODE`, `RAY_NUM_GPUS`, `TENSOR_MODEL_PARALLEL_SIZE` in `configs/trust/` to fit the machine.
+- The released CM2 cold-start checkpoint (lr1e-5) differs from the unreleased one named in TRUST's config (lr1e-6).
+- TRUST ships no evaluation code; ALFWorld/EAI evaluation is part of this project.
 
 ---
 
