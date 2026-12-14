@@ -27,7 +27,7 @@ archive_one() {
   dir="$DST/$job-$name"
   mkdir -p "$dir"
   redact "$out" "$dir/slurm.out"
-  for f in "$SRC"/ray-"$job"-*.log; do [ -f "$f" ] && redact "$f" "$dir/$(basename "$f")"; done
+  for f in "$SRC"/ray-"$job"-*.log "$SRC"/judge-"$job".log; do [ -f "$f" ] && redact "$f" "$dir/$(basename "$f")"; done
   for f in "$ROOT"/outputs/trust/job_configs/*_"$job".yaml; do [ -f "$f" ] && redact "$f" "$dir/$(basename "$f")"; done
   for f in "$ROOT"/outputs/trust/mcp_runtime/"$job"/*.log; do [ -f "$f" ] && redact "$f" "$dir/$(basename "$f")"; done
 }
