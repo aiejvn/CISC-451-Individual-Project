@@ -64,6 +64,17 @@ bash scripts/setup_remote.sh alfworld eai     # or pick steps: repos trust alfwo
 
 `setup_trust.sh` also runs on its own, with steps `env data models configs`.
 
+**Clusters without conda (e.g. Alliance/Rorqual).** Use uv venvs instead; `setup_trust.sh` falls back to `.venv-trust` automatically and applies `patches/trust-env.patch` (upstream's train scripts hardcode the authors' conda path). Keep venvs, caches and HF downloads on `/scratch` and symlink them in:
+
+```bash
+export UV_CACHE_DIR=/scratch/$USER/cisc451/uv-cache UV_PYTHON_INSTALL_DIR=/scratch/$USER/cisc451/uv-python HF_HOME=/scratch/$USER/cisc451/hf-cache
+for v in trust eai alfworld; do mkdir -p /scratch/$USER/cisc451/venvs/$v; ln -sfn /scratch/$USER/cisc451/venvs/$v .venv-$v; done
+JOBS=8 bash scripts/setup_local.sh            # eai + alfworld venvs
+bash scripts/setup_trust.sh                   # trust venv, data, models, configs
+```
+
+On a login node, cap build parallelism: the FD planner build defaults to `-j$(nproc)` and gets OOM-killed, so set `JOBS=8` (or build inside an `salloc` job). Train with `source .venv-trust/bin/activate` in place of `conda activate trust`.
+
 ### 4. Train TRUST (remote)
 
 TRUST needs two OpenAI-compatible LLM endpoints: a key-turn **labeler** (paper: Qwen3-235B-A22B / Qwen3-30B-A3B Instruct) and a rollout **judge** (Qwen3-30B-A3B Instruct). Set them, regenerate configs, then run the three stages:
@@ -78,8 +89,56 @@ bash run_job.sh train ../../configs/trust/when2call_full_no_neg_rollout.yaml    
 bash run_job.sh train ../../configs/trust/v3_train_cm2_aug_balanced_no_neg.yaml # v3 unified TRUST (8 GPUs)
 ```
 
+#### On Slurm (Rorqual)
+
+`slurm/submit.sh` submits each step with fitting resources; jobs log to `outputs/slurm/%x-%j.out`. Compute nodes are offline, so jobs use only local models and the HF cache (`slurm/common.sh` sets `HF_HUB_OFFLINE=1`, `WANDB_MODE=offline`), and the judge and labeler are served inside the cluster by SGLang, so no API keys are needed (each server generates a random key and shares it through its endpoint file).
+
+One-time, on the login node:
+
+```bash
+bash scripts/setup_trust.sh configs
+JUDGE_DIR=/scratch/$USER/cisc451/models/Qwen3-30B-A3B-Instruct-2507     bash scripts/setup_trust.sh judge    # ~61GB
+LABEL_DIR=/scratch/$USER/cisc451/models/Qwen3-235B-A22B-Instruct-2507-FP8 bash scripts/setup_trust.sh labeler  # ~240GB, paper's labeler
+```
+
+Run:
+
+```bash
+bash slurm/submit.sh smoke [alfworld|eai|both]  # 1 MIG slice (3g.40gb), ~35 min: smoke run + eai-eval scoring
+bash slurm/submit.sh when2call                  # v2 GRPO on 1 node x 4 H100 (needs no LLM server)
+bash slurm/submit.sh pipeline                   # judge + 235B labeler -> build -> v3; servers cancelled when done
+LABELER=30b bash slurm/submit.sh pipeline       # same, with Qwen3-30B-A3B as labeler too (no 235B download)
+
+# or step by step
+bash slurm/submit.sh serve judge                # Qwen3-30B-A3B judge, 2 H100   -> outputs/endpoints/judge.env
+bash slurm/submit.sh serve-labeler              # Qwen3-235B-A22B FP8, 4 H100   -> outputs/endpoints/labeler.env
+bash slurm/submit.sh build                      # CPU job; waits for both, labels key turns, builds data
+bash slurm/submit.sh v3 LR=1e-6                 # unified TRUST on 4 H100; KEY=VAL overrides config keys
+```
+
+| Stage | Needs | Resources (default walltime) |
+|---|---|---|
+| `build` | labeler + judge (preflight) | CPU, 16 cores (1 day) |
+| `when2call` | – | 4x H100 (1 day) |
+| `v3` | judge | 4x H100 (1 day; `TIME=3-00:00:00` for up to 3 days) |
+| `serve judge` / `serve-labeler` | – | 2x / 4x H100 (`SERVE_TIME`; 3 days for the judge in `pipeline`) |
+
+| File | Role |
+|---|---|
+| `slurm/submit.sh` | Resources per step; `ACCOUNT` (GPU, `rrg-zhu2048`), `CPU_ACCOUNT` (`def-zhu2048`; `rrg` has no CPU allocation), `TIME`, `SERVE_TIME`, `GPUS`, `LABELER`, `SBATCH_EXTRA`, `DRY_RUN=1` |
+| `slurm/common.sh` | Repo root, `cuda` module, offline HF/wandb, node-local temp + Ray dir, activates `.venv-trust` |
+| `slurm/smoke.sbatch` | ALFWorld and/or EAI smoke run (`MODEL`, `EPISODES`, `TASKS`) → `outputs/smoke/<jobid>/` |
+| `slurm/serve_llm.sbatch` | SGLang server; `ROLE=judge\|labeler\|both`, `SERVE_MODEL`, `SERVED_NAME`, `TP`, `SERVE_ARGS` |
+| `slurm/train_trust.sbatch` | One stage; waits for live endpoint files, writes `outputs/trust/job_configs/<stage>_<jobid>.yaml` with GPU/CPU counts fitted to the allocation (TP capped at GPUs), endpoints, and overrides; `STOP_SERVERS` cancels servers afterwards |
+
+- A hosted API instead of a local server: export `LABEL_BASE_URL`/`LABEL_API_KEY`/`LABEL_MODEL_NAME` (and/or `JUDGE_*`) before submitting and the job skips waiting. Compute nodes have no internet, so this only works for endpoints reachable from inside the cluster.
+- `patches/trust-env.patch` also makes upstream's proxy bootstrap for `https` endpoints (a script on the authors' internal network) opt-in via `V3_PROXY_SETUP_URL`.
+- Models must be pre-downloaded on the login node; a new `MODEL` for `smoke` needs `hf download <id>` first.
+- `when2call` resumes from its last checkpoint when resubmitted (`trainer.resume_mode=auto`); check `v3` checkpoints under `outputs/trust/checkpoints/` before relying on resume there.
+- `outputs/` is a symlink to `/scratch/$USER/cisc451/outputs` because checkpoints would overrun the 1TB `rrg-zhu2048` project quota; `/scratch` is purged after 60 days without access, so copy keepers to `/project` or `/nearline`.
+
 Notes:
-- GPU counts are upstream's; edit `NUM_GPUS`, `NUM_GPUS_PER_NODE`, `RAY_NUM_GPUS`, `TENSOR_MODEL_PARALLEL_SIZE` in `configs/trust/` to fit the machine.
+- GPU counts are upstream's; `slurm/train_trust.sbatch` fits them per job. Otherwise edit `NUM_GPUS`, `NUM_GPUS_PER_NODE`, `RAY_NUM_GPUS`, `TENSOR_MODEL_PARALLEL_SIZE` in `configs/trust/` to fit the machine.
 - The released CM2 cold-start checkpoint (lr1e-5) differs from the unreleased one named in TRUST's config (lr1e-6).
 - TRUST ships no evaluation code; ALFWorld/EAI evaluation is part of this project.
 

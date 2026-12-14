@@ -3,6 +3,7 @@
 #
 #   bash scripts/setup_local.sh            # eai + alfworld
 #   bash scripts/setup_local.sh eai        # just one
+#   JOBS=8 bash scripts/setup_local.sh     # cap FD build parallelism (login nodes OOM at -j$(nproc))
 #
 # Two envs because the benchmarks can't share a Python:
 #   .venv-eai       py3.8   EAI (pinned to 3.8 by iGibson/BEHAVIOR, the most fragile dep)
@@ -23,7 +24,7 @@ step_eai() {
   log "Building Fast Downward planner (needed for transition_modeling)"
   # pip's cmake is too new for FD's minimum-version declaration; the policy override allows it.
   (cd "$FD" && PATH="$ROOT/.venv-eai/bin:$PATH" CMAKE_POLICY_VERSION_MINIMUM=3.5 \
-    "$ROOT/.venv-eai/bin/python" build.py release -j"$(nproc)")
+    "$ROOT/.venv-eai/bin/python" build.py release -j"${JOBS:-$(nproc)}")
   (cd "$EXT/embodied-agent-interface" && "$ROOT/.venv-eai/bin/python" examples/pddl_tester.py | tail -1)
 }
 

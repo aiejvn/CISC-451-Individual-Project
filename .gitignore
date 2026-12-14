@@ -229,3 +229,14 @@ wandb/
 # LaTeX build output
 report/build/
 configs/trust/
+
+# venv symlinks (e.g. -> /scratch on clusters)
+.venv-*
+/outputs
+/logs/
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.fdb_latexmk
+report/*.fls
+report/*.pdf

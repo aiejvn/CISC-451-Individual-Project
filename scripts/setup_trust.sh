@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Set up TRUST training on a GPU machine (remote only; needs conda + CUDA).
+# Set up TRUST training on a GPU machine (needs CUDA; uses conda if present, else a uv venv .venv-trust).
 #
 #   bash scripts/setup_trust.sh                  # env data models configs
 #   bash scripts/setup_trust.sh configs          # just regenerate configs
+#   JUDGE_DIR=/scratch/$USER/... bash scripts/setup_trust.sh judge     # optional, for slurm/serve_llm.sbatch
+#   LABEL_DIR=/scratch/$USER/... bash scripts/setup_trust.sh labeler   # optional, 235B FP8 labeler
 #
 # Endpoints for the key-turn labeler and rollout judge are read from the
 # environment when generating configs (otherwise placeholders stay in):
@@ -10,7 +12,7 @@
 #   JUDGE_URL       JUDGE_API_KEY  JUDGE_MODEL_NAME   (JUDGE_URL = .../v1/chat/completions)
 #
 # Then train with:
-#   conda activate trust && cd external/TRUST
+#   conda activate trust (or: source .venv-trust/bin/activate) && cd external/TRUST
 #   bash run_job.sh train ../../configs/trust/v3_build_cm2_aug_balanced.yaml
 #   bash run_job.sh train ../../configs/trust/when2call_full_no_neg_rollout.yaml
 #   bash run_job.sh train ../../configs/trust/v3_train_cm2_aug_balanced_no_neg.yaml
@@ -29,25 +31,61 @@ CFG_OUT="$ROOT/configs/trust"
 CM2_DATASET=namezz/Checklist
 COLD_START=namezz/cold-start-qwen-8b-base-inittag-keepthink-lr1e-5-gpu4-bs2-ga8-ep2-wr0.1-cut12000
 WHEN2CALL_MODEL=Qwen/Qwen3-4B-Thinking-2507   # base model of the v2 When2Call config
+JUDGE_MODEL=Qwen/Qwen3-30B-A3B-Instruct-2507 # rollout judge (+ the paper's smaller labeler)
+LABEL_MODEL=Qwen/Qwen3-235B-A22B-Instruct-2507-FP8  # paper's key-turn labeler; FP8 fits 4x H100
 
 log() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 
-if command -v mamba >/dev/null; then CONDA=mamba; else CONDA=conda; fi
-eval "$(conda shell.bash hook)"
+# conda env "trust" if conda exists; otherwise a uv venv (e.g. Alliance clusters, where conda is discouraged).
+if command -v conda >/dev/null; then
+  USE_CONDA=1
+  if command -v mamba >/dev/null; then CONDA=mamba; else CONDA=conda; fi
+  eval "$(conda shell.bash hook)"
+else
+  USE_CONDA=0
+  VENV="${TRUST_VENV:-$ROOT/.venv-trust}"
+fi
 
 activate_trust() {
-  if ! conda env list | awk '{print $1}' | grep -qx trust; then
-    $CONDA create -y -n trust python=3.10
+  if [ "$USE_CONDA" = 1 ]; then
+    if ! conda env list | awk '{print $1}' | grep -qx trust; then
+      $CONDA create -y -n trust python=3.10
+    fi
+    conda activate trust
+  else
+    [ -x "$VENV/bin/python" ] || uv venv -q --python 3.10 "$VENV"
+    # shellcheck disable=SC1091
+    source "$VENV/bin/activate"
   fi
-  conda activate trust
+}
+
+pip_install() {
+  if [ "$USE_CONDA" = 1 ]; then pip install "$@"; else uv pip install "$@"; fi
+}
+
+# Upstream training scripts hardcode the authors' conda path; make them venv-aware.
+patch_trust() {
+  local p="$ROOT/patches/trust-env.patch"
+  if git -C "$TRUST" apply --check "$p" 2>/dev/null; then
+    git -C "$TRUST" apply "$p" && echo "  applied patches/trust-env.patch"
+  elif git -C "$TRUST" apply --reverse --check "$p" 2>/dev/null; then
+    echo "  patches/trust-env.patch already applied"
+  else
+    echo "  WARNING: patches/trust-env.patch does not apply cleanly" >&2
+  fi
 }
 
 step_env() {
-  log "TRUST env (conda: trust, python 3.10)"
+  log "TRUST env (python 3.10; $([ "$USE_CONDA" = 1 ] && echo 'conda: trust' || echo "venv: $VENV"))"
   git -C "$ROOT" submodule update --init external/TRUST
+  patch_trust
   activate_trust
-  (cd "$TRUST" && pip install -r requirements.txt)
-  pip install -U "huggingface_hub[cli]"
+  (cd "$TRUST" && pip_install -r requirements.txt)
+  pip_install -U "huggingface_hub[cli]"
+  # Missing from TRUST's requirements.txt but imported on the v3 path (verl agent loop, MCP tools)
+  pip_install cachetools "fastmcp<3"
+  # ALFWorld in this env too, for src/smoke_trust_embodied.py (additive; no pins change)
+  pip_install -e "$ROOT/external/alfworld"
 }
 
 step_data() {
@@ -65,6 +103,22 @@ step_models() {
   hf download "$COLD_START" --local-dir "$MODELS/cold-start-qwen3-8b"
   hf download "$WHEN2CALL_MODEL" --local-dir "$MODELS/$(basename "$WHEN2CALL_MODEL")"
 }
+
+# Models served in-cluster by slurm/serve_llm.sbatch; not in the default steps.
+# Set JUDGE_DIR / LABEL_DIR to store them elsewhere (e.g. /scratch); they are symlinked into $MODELS.
+fetch_model() {  # fetch_model <hf id> [dir]
+  local dst="$MODELS/$(basename "$1")" dir="${2:-}"
+  log "$1 -> ${dir:-$dst}"
+  activate_trust
+  if [ -n "$dir" ]; then
+    hf download "$1" --local-dir "$dir"
+    ln -sfn "$dir" "$dst"
+  else
+    hf download "$1" --local-dir "$dst"
+  fi
+}
+step_judge()   { fetch_model "$JUDGE_MODEL" "${JUDGE_DIR:-}"; }   # ~61GB
+step_labeler() { fetch_model "$LABEL_MODEL" "${LABEL_DIR:-}"; }   # ~240GB
 
 step_configs() {
   log "Writing local configs -> $CFG_OUT"

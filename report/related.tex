@@ -1,2 +1,7 @@
+\textbf{Uncertainty-aligned RL for tool calling.} TRUST~\cite{zhou2026trust} is our base method. It frames each agent turn as a four-way decision (\verb|DIRECT|, \verb|TOOL|, \verb|ASK|, \verb|UNABLE|), measures uncertainty as the perplexity of the model's distribution over these options, and trains with GRPO~\cite{shao2024deepseekmath} on a reward that combines decision correctness, response quality, checklist satisfaction and an uncertainty margin. It is trained and evaluated only on text-based tool use.
 
-You need to provide the references in the main.bib file and cite them in the content of your report like this: A sample reference~\cite{yuan2022tenrec}.
+\textbf{Uncertainty in embodied agents, without RL.} KnowNo~\cite{ren2023knowno} applies conformal prediction to an LLM planner's candidate actions so that a robot asks for help when uncertain, a direct embodied analogue of TRUST's \verb|ASK| action. Its uncertainty is calibrated at inference time; the planner itself is not trained.
+
+\textbf{RL for embodied agents, without uncertainty.} GiGPO~\cite{feng2025gigpo} extends GRPO with finer credit assignment for long-horizon agents and reports gains of more than 12\% on ALFWorld. Like other agents benchmarked there, it optimizes task success only and does not measure whether the agent's uncertainty tracks its errors.
+
+This project sits where these meet: uncertainty-aligned RL, as in TRUST, applied to embodied agents, as studied by KnowNo and GiGPO.

@@ -75,13 +75,17 @@ class Policy:
         return self.tok.decode(g[0, ids.input_ids.shape[1]:], skip_special_tokens=True)
 
     @torch.no_grad()
-    def decide(self, user: str, tools: list[dict]) -> dict:
+    def decide(self, user: str, tools: list[dict], force_letter: str | None = None) -> dict:
         """Two-stage decode in TRUST's output format.
 
         An untrained base model doesn't hold the format (TRUST starts from a
         cold-start SFT checkpoint), so: (1) prefill `<think>source=` and let the model
         write its own `suggested_action` - this is the decision; (2) insert the
         matching inline tag + `<answer>` and let it write the answer.
+
+        force_letter: if set and different from the model's own decision, the decision and
+        its uncertainty are still recorded as the model's, but the answer is generated under
+        the forced action (rec["forced"] = True). Used to keep embodied episodes going.
         """
         prompt = self.tok.apply_chat_template(
             [{"role": "system", "content": self.system}, {"role": "user", "content": user}],
@@ -108,6 +112,9 @@ class Policy:
         rec["uq_option"] = uq_from_ppl(ppl_from_option_logprobs(opt))
         rec["uq_chosen"] = uq_from_chosen_logprob(opt[LETTERS.index(letter)])
 
+        rec["forced"] = bool(force_letter and force_letter != letter)
+        if rec["forced"]:
+            letter = force_letter
         head = f"{think_prefix}{think.rstrip()}</think>\n{labels[LETTERS.index(letter)]}\n<answer>\n"
         if letter == "B":
             head += "<tool_call>\n"
@@ -166,16 +173,19 @@ def run_alfworld(policy: Policy, args) -> list[dict]:
                 + "Admissible commands:\n" + "\n".join(f"- {c}" for c in admissible)
                 + "\n\nDecide the next action. To act, call `act` with exactly one admissible command."
             ).strip()
-            rec = policy.decide(user, [ALFWORLD_TOOL])
-            call = parse_tool_call(rec["response"]) if rec["decision"] == "B" else None
+            # --force-continue: a non-tool decision is recorded as the model's, then the step
+            # is taken under a forced tool call so the episode yields a decision every step.
+            rec = policy.decide(user, [ALFWORLD_TOOL], force_letter="B" if args.force_continue else None)
+            acted = rec["decision"] == "B" or rec.get("forced")
+            call = parse_tool_call(rec["response"]) if acted else None
             command = (call or {}).get("arguments", {}).get("command") if (call or {}).get("name") == "act" else None
             rec.update(bench="alfworld", episode=ep, step=step, gold="B",
                        command=command, admissible=command in admissible if command else None)
             records.append(rec)
-            print(f"[alfworld ep{ep} step{step}] decision={rec['decision']} "
+            print(f"[alfworld ep{ep} step{step}] decision={rec['decision']} forced={rec.get('forced')} "
                   f"uq={rec.get('uq_option')} cmd={command!r}", flush=True)
-            if rec["decision"] != "B" or not command:
-                break  # non-tool decision or malformed call ends the episode
+            if not command:
+                break  # no usable command (non-tool decision without --force-continue, or malformed call)
             obs, _, dones, info = env.step([command])
             history.append(f"> {command}\n{obs[0]}")
             if dones[0]:
@@ -212,11 +222,22 @@ def run_eai(policy: Policy, args) -> list[dict]:
         rec = policy.decide(user, [EAI_TOOL])
         call = parse_tool_call(rec["response"]) if rec["decision"] == "B" else None
         plan = (call or {}).get("arguments", {}).get("plan") if (call or {}).get("name") == "execute_plan" else None
+        channel = "tool_call" if plan is not None else None
+        if plan is None and rec["decision"] == "A":
+            # EAI's own prompt asks for the plan as output, so a direct answer containing the
+            # JSON plan is a legitimate way to give it; take it from the <answer> body.
+            body = rec["response"].split("<answer>", 1)[-1].split("</answer>", 1)[0]
+            m = re.search(r"\{.*\}", body, re.S)
+            if m:
+                try:
+                    plan, channel = json.loads(m.group(0)), "direct_answer"
+                except json.JSONDecodeError:
+                    pass
         if isinstance(plan, str):
             plan_str = plan
         else:
             plan_str = json.dumps(plan) if plan is not None else ""
-        rec.update(bench="eai", identifier=p["identifier"], gold="B", plan=plan_str)
+        rec.update(bench="eai", identifier=p["identifier"], gold="B", plan=plan_str, plan_channel=channel)
         records.append(rec)
         outputs.append({"identifier": p["identifier"], "llm_output": plan_str})
         print(f"[eai {i}] {p['identifier']} decision={rec['decision']} uq={rec.get('uq_option')}", flush=True)
@@ -263,6 +284,9 @@ def main():
     ap.add_argument("--tasks", type=int, default=10)
     ap.add_argument("--max-new-tokens", type=int, default=384)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--force-continue", action="store_true",
+                    help="ALFWorld: after a non-tool decision (recorded with its UQ), take the step "
+                         "with a forced tool call so every step yields a decision")
     ap.add_argument("--eai-prompts", type=Path,
                     default=ROOT / "outputs/smoke/eai/virtualhome/generate_prompts/action_sequencing/helm_prompt.json")
     ap.add_argument("--out", type=Path, default=ROOT / "outputs/smoke")

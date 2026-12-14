@@ -25,7 +25,12 @@
 %% In no event shall the IEEE or any contributor to this code be liable for
 %% any damages or losses, including, but not limited to, incidental,
 %% consequential, or any other damages, resulting from the use or misuse
-%% of any information contained here.
+%% of any information contained herethe model infrastructure and baseline implementation.
+%% This includes loading DeepSeek-R1-Distill-Llama-8B, extracting residual-stream activations from selected transformer layers, and establishing the inference pipeline that we'll use for the experiment.
+%% We initially want to examine layers 4, 19, 29, and 30, using zero-based indexing. Make sure we can extract activations consistently and apply interventions at the selected layers.
+%% You'll also run the unchanged model on our evaluation problems and record its original performance, predictions, and generated outputs.
+%% We'll coordinate on the activation hooks and integration to make sure our implementations are compatible.
+%% Deliverables: Model-loading and activation-extraction code, intervention hook interface, baseline results, and instructions for running the pipeline..
 %%
 %% All comments are the opinions of their respective authors and are not
 %% necessarily endorsed by the IEEE.
@@ -344,10 +349,10 @@
 \begin{document}
 
 
-\title{Title of Your Project}
+\title{Does Uncertainty-Aligned RL Transfer to Embodied Agents? Extending TRUST to Embodied Tool-Calling Decisions}
 
 
-\author{[Name-studentid]
+\author{Kevin Wang -- [student ID]
 
 }
 
@@ -405,7 +410,7 @@
 \input{experiment}
 
 
-\section{(optional) Remaining Work and Updated Plan }\label{sec:plan}
+\section{Remaining Work and Updated Plan}\label{sec:plan}
 \input{plan}
 
 
