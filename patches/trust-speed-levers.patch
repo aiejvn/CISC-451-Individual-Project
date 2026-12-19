@@ -1,0 +1,532 @@
+diff --git a/scripts/train/run_v3_cm2_aug_grpo.sh b/scripts/train/run_v3_cm2_aug_grpo.sh
+index a92defa..e25172e 100644
+--- a/scripts/train/run_v3_cm2_aug_grpo.sh
++++ b/scripts/train/run_v3_cm2_aug_grpo.sh
+@@ -627,7 +627,7 @@ python3 -m v3.train.launch_grpo \
+   trainer.nnodes="${NNODES:-1}" \
+   trainer.max_actor_ckpt_to_keep="${MAX_CKPT_TO_KEEP:-null}" \
+   trainer.max_critic_ckpt_to_keep="${MAX_CKPT_TO_KEEP:-null}" \
+-  trainer.logger='["console","tensorboard"]' \
++  trainer.logger="${TRAINER_LOGGER:-[console,tensorboard]}" \
+   trainer.save_freq="${SAVE_FREQ:-100}" \
+   +checkpoint.save_contents="['model','optimizer','extra']" \
+   trainer.test_freq="${TEST_FREQ:-100}" \
+@@ -640,4 +640,5 @@ python3 -m v3.train.launch_grpo \
+   +ray_kwargs.ray_init.num_cpus="${RAY_NUM_CPUS:-32}" \
+   +ray_kwargs.ray_init.num_gpus="${RAY_NUM_GPUS:-8}" \
+   +ray_kwargs.ray_init._temp_dir="${RAY_TMPDIR:-/mnt/shared-storage-user/zhouyijin/tmp}" \
+-  +ray_kwargs.ray_init.object_store_memory="${OBJECT_STORE_MEMORY:-4294967296}"
++  +ray_kwargs.ray_init.object_store_memory="${OBJECT_STORE_MEMORY:-4294967296}" \
++  ${V3_EXTRA_HYDRA_ARGS:-}  # CISC-451: space-separated extra Hydra overrides (unquoted on purpose)
+diff --git a/src/cm2_core/5_rl_training/config/checklist_interaction_config.yaml b/src/cm2_core/5_rl_training/config/checklist_interaction_config.yaml
+index 1148b00..cbd9bf4 100644
+--- a/src/cm2_core/5_rl_training/config/checklist_interaction_config.yaml
++++ b/src/cm2_core/5_rl_training/config/checklist_interaction_config.yaml
+@@ -9,6 +9,6 @@ interaction:
+       semaphore_size: 500
+       temperature: 0.6
+       top_p: 0.8
+-      max_new_tokens: 6000
+-      max_tokens: 6000
++      max_new_tokens: ${oc.decode:${oc.env:CHECK_MAX_TOKENS,6000}}  # CISC-451: per-turn checklist verdict
++      max_tokens: ${oc.decode:${oc.env:CHECK_MAX_TOKENS,6000}}  # CISC-451
+       timeout: 1200
+diff --git a/src/cm2_core/5_rl_training/config/checklist_tool_config.yaml b/src/cm2_core/5_rl_training/config/checklist_tool_config.yaml
+index 04d152f..4a0db15 100644
+--- a/src/cm2_core/5_rl_training/config/checklist_tool_config.yaml
++++ b/src/cm2_core/5_rl_training/config/checklist_tool_config.yaml
+@@ -11,8 +11,8 @@ tools:
+       sglang_model: ${oc.env:LLM_AS_A_JUDGE_NAME,Qwen/Qwen3-4B-Instruct-2507}
+       temperature: 0.6
+       top_p: 0.8
+-      max_new_tokens: 8000
+-      max_tokens: 8000
++      max_new_tokens: ${oc.decode:${oc.env:TOOL_SIM_MAX_TOKENS,8000}}  # CISC-451
++      max_tokens: ${oc.decode:${oc.env:TOOL_SIM_MAX_TOKENS,8000}}  # CISC-451
+       retry_attempts: 1
+       semaphore_size: 500
+       timeout: 1200
+diff --git a/src/v3/train/rewards/mixed_reward_manager.py b/src/v3/train/rewards/mixed_reward_manager.py
+index 903ef20..5770049 100644
+--- a/src/v3/train/rewards/mixed_reward_manager.py
++++ b/src/v3/train/rewards/mixed_reward_manager.py
+@@ -6,6 +6,7 @@ from typing import Any
+ import numpy as np
+ import torch
+ import json
++import os  # CISC-451
+ 
+ from verl import DataProto
+ from verl.utils.reward_score import default_compute_score
+@@ -95,6 +96,24 @@ def _is_cm2_like_source(source: Any) -> bool:
+     return (source_str.startswith("cm2") and source_str != "cm2_turn_action") or source_str == "nvidia_nemotron_checklist"
+ 
+ 
++
++def _uq_log_probs(data: DataProto, data_item):
++    """CISC-451 (lever 4c): per-token log-probs for the uncertainty reward, shape [response_length].
++
++    UQ_LOGPROB_SOURCE=rollout (default): the rollout engine's log-probs (upstream behaviour).
++    UQ_LOGPROB_SOURCE=actor: old_log_probs recomputed by the FSDP actor (ray_trainer moves the reward
++    after that step). Validation batches never get old_log_probs, so they keep the rollout source.
++    """
++    source = os.getenv("UQ_LOGPROB_SOURCE", "rollout").strip().lower()
++    if source != "actor" or (data.meta_info or {}).get("validate"):
++        return data_item.batch.get("rollout_log_probs")
++    if "old_log_probs" not in data_item.batch.keys():
++        raise KeyError(
++            "UQ_LOGPROB_SOURCE=actor but the batch has no old_log_probs; the reward must run after "
++            "compute_log_prob (patched ray_trainer.fit) and not in launch_reward_fn_async mode"
++        )
++    return data_item.batch["old_log_probs"]
++
+ @register("mixed")
+ class MixedRewardManager(AbstractRewardManager):
+     """Route CM2 checklist samples and v3 next-action samples to different reward logic."""
+@@ -233,7 +252,7 @@ class MixedRewardManager(AbstractRewardManager):
+             prompt_length = prompt_ids.shape[-1]
+             response_ids = data_item.batch["responses"]
+             response_mask = data_item.batch.get("response_mask")
+-            rollout_log_probs = data_item.batch.get("rollout_log_probs")
++            rollout_log_probs = _uq_log_probs(data, data_item)  # CISC-451: UQ_LOGPROB_SOURCE
+             valid_response_length = int(data_item.batch["attention_mask"][prompt_length:].sum())
+             valid_response_ids = response_ids[:valid_response_length]
+             response_str = self.tokenizer.decode(valid_response_ids, skip_special_tokens=True)
+@@ -282,6 +301,15 @@ class MixedRewardManager(AbstractRewardManager):
+         reward_extra_info["max_num_turns"] = max_num_turns
+         reward_extra_info["tool_call_success"] = tool_call_success
+ 
++        # CISC-451: TRUNC_REWARD=zero gives a response that hit max_response_length reward 0, so padding to the
++        # cap (the "---" loops seen after step ~470) earns nothing. Off by default.
++        if __import__("os").getenv("TRUNC_REWARD", "") == "zero":
++            max_len = data.batch["responses"].shape[-1]
++            prompt_len = data.batch["prompts"].shape[-1]
++            truncated = data.batch["attention_mask"][:, prompt_len:].sum(-1) >= max_len
++            reward_tensor[truncated] = 0.0
++            reward_extra_info["truncated_zeroed"] = truncated.detach().cpu().tolist()
++
+         if return_dict:
+             return {"reward_tensor": reward_tensor, "reward_extra_info": reward_extra_info}
+         return reward_tensor
+diff --git a/third_party/verl_v0.6.1_checklist/verl/tools/mcp_checklist_tool.py b/third_party/verl_v0.6.1_checklist/verl/tools/mcp_checklist_tool.py
+index da12975..305c83c 100644
+--- a/third_party/verl_v0.6.1_checklist/verl/tools/mcp_checklist_tool.py
++++ b/third_party/verl_v0.6.1_checklist/verl/tools/mcp_checklist_tool.py
+@@ -29,6 +29,7 @@ import random
+ 
+ from verl.tools.mcp_base_tool import MCPBaseTool
+ from verl.tools.utils.mcp_clients.McpClientManager import ClientManager
++from verl.utils import judge_call_log  # CISC-451
+ from .schemas import OpenAIFunctionToolSchema, ToolResponse
+ 
+ logger = logging.getLogger(__name__)
+@@ -669,6 +670,7 @@ class MCPChecklistTool(MCPBaseTool):
+                     MCPChecklistTool._shared_semaphore = asyncio.Semaphore(self._semaphore_size)
+ 
+                 selected_url = random.choice(self._sglang_url) if isinstance(self._sglang_url, list) and self._sglang_url else self._sglang_url
++                judge_call_log.maybe_log_payload("tool", payload, tool=self.name)  # CISC-451
+                 async with MCPChecklistTool._shared_semaphore:
+                     try:
+                         resp = await client.post(selected_url, json=payload)
+@@ -692,6 +694,13 @@ class MCPChecklistTool(MCPBaseTool):
+                 text = choice.get("message", {}).get("content", "")
+                 text = MCPChecklistTool._sanitize_text_for_tokenizer(text)
+                 finish_reason = choice.get("finish_reason", "unknown")
++                if judge_call_log.enabled():  # CISC-451: same parse check as the caller below
++                    try:
++                        json.loads(text)["execution_result"]
++                        json_ok = True
++                    except Exception:
++                        json_ok = False
++                    judge_call_log.log_call("tool", data, tool=self.name, json_ok=json_ok)
+                 return attempt_idx, (text, finish_reason)
+             except Exception as e:  # type: ignore[attr-defined]
+                 # Return a JSON error object so upstream never crashes expecting JSON
+diff --git a/third_party/verl_v0.6.1_checklist/verl/trainer/constants_ppo.py b/third_party/verl_v0.6.1_checklist/verl/trainer/constants_ppo.py
+index 8b553ee..cb9d7fc 100644
+--- a/third_party/verl_v0.6.1_checklist/verl/trainer/constants_ppo.py
++++ b/third_party/verl_v0.6.1_checklist/verl/trainer/constants_ppo.py
+@@ -47,6 +47,18 @@ PPO_PASSTHROUGH_ENV_VARS = [
+     "VERL_ASYNC_CKPT",
+     "VERL_ASYNC_CKPT_LOG_S",
+     "VERL_ASYNC_CKPT_TIMEOUT_S",
++    # CISC-451: judge-call logging, simulator/verdict caps, UQ log-prob source
++    "JUDGE_CALL_LOG",
++    "JUDGE_PAYLOAD_LOG",
++    "JUDGE_PAYLOAD_EVERY",
++    "TOOL_SIM_MAX_TOKENS",
++    "CHECK_MAX_TOKENS",
++    "UQ_LOGPROB_SOURCE",
++    "VERL_FILE_LOGGER_PATH",  # CISC-451: per-step metrics jsonl
++    "ACTOR_NUM_THREADS",  # CISC-451: torch threads in the actor worker (CPU offload)
++    "DEFER_OPTIMIZER_LOAD",  # CISC-451: load Adam state only for the optimizer step
++    "CISC_BRANCH_FROM",  # CISC-451: branch from a global_step dir's data.pt with weights from MODEL_PATH
++    "TRUNC_REWARD",  # CISC-451: "zero" = a response cut at max_response_length gets reward 0
+ ]
+ 
+ 
+diff --git a/third_party/verl_v0.6.1_checklist/verl/trainer/ppo/ray_trainer.py b/third_party/verl_v0.6.1_checklist/verl/trainer/ppo/ray_trainer.py
+index 130fa66..a886ea2 100644
+--- a/third_party/verl_v0.6.1_checklist/verl/trainer/ppo/ray_trainer.py
++++ b/third_party/verl_v0.6.1_checklist/verl/trainer/ppo/ray_trainer.py
+@@ -701,6 +701,16 @@ class RayPPOTrainer:
+                 sample_gts.append(reward_model.get("ground_truth", None) if isinstance(reward_model, dict) else None)
+ 
+             reward_extra_infos_to_dump = reward_extra_infos_dict.copy()
++            # CISC-451: exact per-sample response length (tokens incl. tool/user turns), GRPO group id and
++            # turn count, for src/rollout_stats.py (decoded `output` drops special tokens and padding).
++            prompt_len = batch.batch["prompts"].shape[-1]
++            reward_extra_infos_to_dump["response_len"] = (
++                batch.batch["attention_mask"][:, prompt_len:].sum(-1).cpu().tolist()
++            )
++            reward_extra_infos_to_dump["response_cap"] = [int(batch.batch["responses"].shape[-1])] * len(batch)
++            for key in ("uid", "__num_turns__"):
++                if key in batch.non_tensor_batch:
++                    reward_extra_infos_to_dump[key.strip("_")] = batch.non_tensor_batch[key].tolist()
+             if "request_id" in batch.non_tensor_batch:
+                 reward_extra_infos_dict.setdefault(
+                     "request_id",
+@@ -1158,6 +1168,15 @@ class RayPPOTrainer:
+               f"latest_checkpointed_iteration -> {step}")
+ 
+     def _load_checkpoint(self):
++        branch = os.environ.get("CISC_BRANCH_FROM")
++        if branch:
++            # CISC-451: branch a run from a step whose actor shards are gone. Weights come from MODEL_PATH (the
++            # HF copy of that step); the optimizer starts fresh; data order continues from the step's data.pt.
++            self.actor_rollout_wg.load_checkpoint(None)
++            self.global_steps = int(branch.rstrip("/").split("global_step_")[-1])
++            self.train_dataloader.load_state_dict(torch.load(os.path.join(branch, "data.pt"), weights_only=False))
++            print(f"[CISC-451] branched from {branch}: global step {self.global_steps}, fresh optimizer")
++            return self.global_steps
+         if self.config.trainer.resume_mode == "disable":
+             # NOTE: while there is no checkpoint to load, we still need to offload the model and optimizer to CPU
+             self.actor_rollout_wg.load_checkpoint(None)
+@@ -1287,6 +1306,22 @@ class RayPPOTrainer:
+ 
+         from verl.utils.tracking import Tracking
+ 
++        # CISC-451 (lever 4c): UQ_LOGPROB_SOURCE=actor computes the reward after old_log_probs are recomputed
++        # by the FSDP actor, so the uncertainty reward reads the trained policy's log-probs rather than the
++        # (possibly FP8-KV) rollout engine's. Default "rollout" keeps upstream order and behaviour.
++        uq_source = os.getenv("UQ_LOGPROB_SOURCE", "rollout").strip().lower()
++        if uq_source not in ("rollout", "actor"):
++            raise ValueError(f"UQ_LOGPROB_SOURCE must be 'rollout' or 'actor', got {uq_source!r}")
++        uq_from_actor = uq_source == "actor"
++        if uq_from_actor:
++            if self.config.reward_model.launch_reward_fn_async:
++                raise ValueError("UQ_LOGPROB_SOURCE=actor needs reward_model.launch_reward_fn_async=False")
++            _rc = self.config.algorithm.get("rollout_correction", None)
++            if _rc and _rc.get("bypass_mode", False):
++                raise ValueError("UQ_LOGPROB_SOURCE=actor is meaningless with rollout_correction.bypass_mode=True "
++                                 "(old_log_probs would be the rollout log-probs)")
++        print(f"[CISC-451] UQ_LOGPROB_SOURCE={uq_source}")
++
+         tracker = Tracking(
+             project_name=self.config.trainer.project_name,
+             experiment_name=self.config.trainer.experiment_name,
+@@ -1428,7 +1463,7 @@ class RayPPOTrainer:
+                                 ).remote(
+                                     data=batch, config=self.config, tokenizer=self.tokenizer
+                                 )
+-                        else:
++                        elif not uq_from_actor:  # CISC-451: with UQ_LOGPROB_SOURCE=actor, computed below
+                             reward_tensor, reward_extra_infos_dict = compute_reward(batch, self.reward_fn)
+ 
+                     # Operating Mode Selection:
+@@ -1481,6 +1516,10 @@ class RayPPOTrainer:
+                             values = self.critic_wg.compute_values(batch)
+                             batch = batch.union(values)
+ 
++                    if uq_from_actor:  # CISC-451 (lever 4c): reward sees batch["old_log_probs"]; timer accumulates
++                        with marked_timer("reward", timing_raw, color="yellow"):
++                            reward_tensor, reward_extra_infos_dict = compute_reward(batch, self.reward_fn)
++
+                     with marked_timer("adv", timing_raw, color="brown"):
+                         # we combine with rule-based rm
+                         reward_extra_infos_dict: dict[str, list]
+diff --git a/third_party/verl_v0.6.1_checklist/verl/utils/judge_call_log.py b/third_party/verl_v0.6.1_checklist/verl/utils/judge_call_log.py
+new file mode 100644
+index 0000000..32e98bc
+--- /dev/null
++++ b/third_party/verl_v0.6.1_checklist/verl/utils/judge_call_log.py
+@@ -0,0 +1,90 @@
++# CISC-451: opt-in logging of judge calls made during rollout and reward, for sizing caps.
++#
++#   JUDGE_CALL_LOG=<path>      one JSON line per call: kind, tool, completion_tokens, finish_reason, json_ok
++#   JUDGE_PAYLOAD_LOG=<path>   sampled full request payloads (default: <JUDGE_CALL_LOG>.payloads.jsonl)
++#   JUDGE_PAYLOAD_EVERY=<N>    log every Nth payload per process and kind (unset/0: no payloads)
++#
++# Each line is written with a single os.write on an O_APPEND descriptor, so lines from concurrent
++# worker processes do not interleave on a local filesystem. Keep these paths on local disk.
++# Logging never raises into the caller.
++from __future__ import annotations
++
++import itertools
++import json
++import os
++import threading
++import time
++from collections import defaultdict
++from typing import Any, Optional
++
++_counters: dict[str, itertools.count] = defaultdict(itertools.count)
++_lock = threading.Lock()
++
++
++def _append(path: str, record: dict[str, Any]) -> None:
++    line = (json.dumps(record, ensure_ascii=False, default=str) + "\n").encode("utf-8")
++    fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
++    try:
++        os.write(fd, line)
++    finally:
++        os.close(fd)
++
++
++def enabled() -> bool:
++    return bool(os.environ.get("JUDGE_CALL_LOG"))
++
++
++def log_call(
++    kind: str,
++    response_json: Optional[dict[str, Any]],
++    *,
++    tool: Optional[str] = None,
++    json_ok: Optional[bool] = None,
++    error: Optional[str] = None,
++) -> None:
++    """Record one judge call. `response_json` is the parsed /v1/chat/completions (or /v1/completions) body."""
++    path = os.environ.get("JUDGE_CALL_LOG")
++    if not path:
++        return
++    try:
++        usage = (response_json or {}).get("usage") or {}
++        choices = (response_json or {}).get("choices") or [{}]
++        _append(
++            path,
++            {
++                "kind": kind,
++                "tool": tool,
++                "prompt_tokens": usage.get("prompt_tokens"),
++                "completion_tokens": usage.get("completion_tokens"),
++                "finish_reason": choices[0].get("finish_reason") if choices else None,
++                "json_ok": json_ok,
++                "error": error,
++                "pid": os.getpid(),
++                "t": round(time.time(), 3),
++            },
++        )
++    except Exception:
++        pass
++
++
++def maybe_log_payload(kind: str, payload: dict[str, Any], *, tool: Optional[str] = None) -> None:
++    """Record every JUDGE_PAYLOAD_EVERY-th request payload of this kind (for inspecting judge prompts)."""
++    try:
++        every = int(os.environ.get("JUDGE_PAYLOAD_EVERY", "0") or 0)
++    except ValueError:
++        return
++    if every <= 0:
++        return
++    path = os.environ.get("JUDGE_PAYLOAD_LOG") or (
++        os.environ["JUDGE_CALL_LOG"] + ".payloads.jsonl" if os.environ.get("JUDGE_CALL_LOG") else ""
++    )
++    if not path:
++        return
++    with _lock:
++        n = next(_counters[kind])
++    if n % every:
++        return
++    try:
++        _append(path, {"kind": kind, "tool": tool, "payload": payload})
++    except Exception:
++        pass
+diff --git a/third_party/verl_v0.6.1_checklist/verl/utils/reward_score/checklist_reward.py b/third_party/verl_v0.6.1_checklist/verl/utils/reward_score/checklist_reward.py
+index 09c377b..eb3394c 100644
+--- a/third_party/verl_v0.6.1_checklist/verl/utils/reward_score/checklist_reward.py
++++ b/third_party/verl_v0.6.1_checklist/verl/utils/reward_score/checklist_reward.py
+@@ -7,6 +7,7 @@ import re
+ import httpx
+ import torch
+ from verl import DataProto
++from verl.utils import judge_call_log  # CISC-451
+ 
+ import logging
+ import threading
+@@ -307,6 +308,10 @@ async def eval_one_check(client: httpx.AsyncClient, user_prompt: str, args: dict
+         }
+     }
+ 
++    # CISC-451: "check" = per-turn verdict during rollout (interaction); "reward" = reward manager.
++    call_kind = args.get("call_kind", "check")
++    judge_call_log.maybe_log_payload(call_kind, payload)
++    data = None
+     try:
+         resp = await _post_with_retries(client, sglang_url, payload, retry_times)
+         try:
+@@ -314,8 +319,10 @@ async def eval_one_check(client: httpx.AsyncClient, user_prompt: str, args: dict
+             text = _extract_choice_content(data)
+             ans = _extract_bool_answer(text)
+             _record_reward_stats(True)
++            judge_call_log.log_call(call_kind, data, json_ok=True)
+             return ans, True
+         except Exception as e:
++            judge_call_log.log_call(call_kind, data, json_ok=False, error=repr(e)[:200])
+             logger.warning(f"text can not be parsed in reward (call passed): {repr(e)}")
+             try:
+                 _log_reward_parse_failure(text, e)  # type: ignore[name-defined]
+@@ -324,6 +331,7 @@ async def eval_one_check(client: httpx.AsyncClient, user_prompt: str, args: dict
+             _record_reward_stats(False, network_fail=False)
+             return False, False
+     except Exception as e:
++        judge_call_log.log_call(call_kind, None, json_ok=None, error=repr(e)[:200])
+         if _SOFT_FAIL_ON_REWARD_CONNECT and isinstance(
+             e,
+             (
+diff --git a/third_party/verl_v0.6.1_checklist/verl/utils/tracking.py b/third_party/verl_v0.6.1_checklist/verl/utils/tracking.py
+index 65541a2..7301e74 100644
+--- a/third_party/verl_v0.6.1_checklist/verl/utils/tracking.py
++++ b/third_party/verl_v0.6.1_checklist/verl/utils/tracking.py
+@@ -236,11 +236,14 @@ class FileLogger:
+             os.makedirs(directory, exist_ok=True)
+             self.filepath = os.path.join(directory, f"{self.experiment_name}.jsonl")
+             print(f"Creating file logger at {self.filepath}")
+-        self.fp = open(self.filepath, "w")
++        self.fp = open(self.filepath, "a")  # CISC-451: append so a resumed run keeps earlier steps
+ 
+     def log(self, data, step):
+-        data = {"step": step, "data": data}
+-        self.fp.write(json.dumps(data) + "\n")
++        import time  # CISC-451: wall clock, to line steps up with resource traces
++
++        data = {"step": step, "t": round(time.time(), 3), "data": data}
++        self.fp.write(json.dumps(data, default=lambda o: o.item() if hasattr(o, "item") else str(o)) + "\n")
++        self.fp.flush()  # CISC-451: readable mid-run
+ 
+     def finish(self):
+         self.fp.close()
+diff --git a/third_party/verl_v0.6.1_checklist/verl/workers/fsdp_workers.py b/third_party/verl_v0.6.1_checklist/verl/workers/fsdp_workers.py
+index c70c2f7..3e6dc3c 100644
+--- a/third_party/verl_v0.6.1_checklist/verl/workers/fsdp_workers.py
++++ b/third_party/verl_v0.6.1_checklist/verl/workers/fsdp_workers.py
+@@ -156,6 +156,12 @@ class ActorRolloutRefWorker(Worker, DistProfilerExtension):
+         self.config = config
+         import torch.distributed
+ 
++        # CISC-451: with FSDP2 CPU offload, grad accumulation and the optimizer step run on the CPU in this
++        # process. OMP_NUM_THREADS is capped low job-wide (container pids limit), so raise this process alone.
++        if os.environ.get("ACTOR_NUM_THREADS"):
++            torch.set_num_threads(int(os.environ["ACTOR_NUM_THREADS"]))
++            print(f"[CISC-451] actor worker torch threads = {torch.get_num_threads()}")
++
+         if not torch.distributed.is_initialized():
+             rank = int(os.environ.get("RANK", 0))
+             world_size = int(os.environ.get("WORLD_SIZE", 1))
+@@ -878,7 +884,20 @@ class ActorRolloutRefWorker(Worker, DistProfilerExtension):
+         if self._is_offload_param:
+             load_fsdp_model_to_gpu(self.actor_module_fsdp)
+         if self._is_offload_optimizer:
+-            load_fsdp_optimizer(optimizer=self.actor_optimizer, device_id=get_device_id())
++            if os.environ.get("DEFER_OPTIMIZER_LOAD", "1") == "1":
++                # CISC-451: bring Adam state to the GPU only for the optimizer step, not through every
++                # forward/backward, where the memory peak is (1-GPU run with a co-located judge).
++                if not getattr(self.actor, "_cisc_deferred_opt_load", False):
++                    _orig_step = self.actor._optimizer_step
++
++                    def _step_with_load(_orig_step=_orig_step):
++                        load_fsdp_optimizer(optimizer=self.actor_optimizer, device_id=get_device_id())
++                        return _orig_step()
++
++                    self.actor._optimizer_step = _step_with_load
++                    self.actor._cisc_deferred_opt_load = True
++            else:
++                load_fsdp_optimizer(optimizer=self.actor_optimizer, device_id=get_device_id())
+ 
+         with self.ulysses_sharding_manager:
+             data = data.to("cpu")  # data will to device with each micro batch on actor.update_policy
+@@ -1111,6 +1130,25 @@ class ActorRolloutRefWorker(Worker, DistProfilerExtension):
+                 offload_fsdp_optimizer(self.actor_optimizer)
+             return
+ 
++        contents = list(self.checkpoint_manager.checkpoint_load_contents)
++        if self._is_offload_param and self._is_offload_optimizer and "optimizer" in contents:
++            # CISC-451: two passes, so the optimizer state (2x fp32 params) loads onto the CPU params. One pass
++            # loads it while the params sit on GPU (32 GiB for 4B), beside the judge and the rollout engine,
++            # and OOMed on resume. update_actor moves it to GPU just before the step, as on a fresh start.
++            try:
++                load_fsdp_model_to_gpu(self.actor_module_fsdp)
++                self.checkpoint_manager.checkpoint_load_contents = [c for c in contents if c != "optimizer"]
++                self.checkpoint_manager.load_checkpoint(local_path=local_path, hdfs_path=hdfs_path)
++                offload_fsdp_model_to_cpu(self.actor_module_fsdp)
++                self.checkpoint_manager.checkpoint_load_contents = ["optimizer"]
++                self.checkpoint_manager.load_checkpoint(
++                    local_path=local_path, hdfs_path=hdfs_path, del_local_after_load=del_local_after_load
++                )
++            finally:
++                self.checkpoint_manager.checkpoint_load_contents = contents
++            offload_fsdp_optimizer(self.actor_optimizer)
++            return
++
+         if self._is_offload_param:
+             load_fsdp_model_to_gpu(self.actor_module_fsdp)
+ 
+diff --git a/third_party/verl_v0.6.1_checklist/verl/workers/reward_manager/checklist.py b/third_party/verl_v0.6.1_checklist/verl/workers/reward_manager/checklist.py
+index 33bf811..86e8be9 100644
+--- a/third_party/verl_v0.6.1_checklist/verl/workers/reward_manager/checklist.py
++++ b/third_party/verl_v0.6.1_checklist/verl/workers/reward_manager/checklist.py
+@@ -166,6 +166,7 @@ class ChecklistRewardManager(AbstractRewardManager):
+                 "max_new_tokens": self._max_new_tokens,
+                 "max_tokens": self._max_tokens,
+                 "retry_times": self._retry_times,
++                "call_kind": "reward",  # CISC-451: judge_call_log tag
+             }
+ 
+         semaphore_size = int(self._semaphore_size)
+diff --git a/third_party/verl_v0.6.1_checklist/verl/workers/rollout/sglang_rollout/sglang_rollout.py b/third_party/verl_v0.6.1_checklist/verl/workers/rollout/sglang_rollout/sglang_rollout.py
+index cac4705..83be4d5 100644
+--- a/third_party/verl_v0.6.1_checklist/verl/workers/rollout/sglang_rollout/sglang_rollout.py
++++ b/third_party/verl_v0.6.1_checklist/verl/workers/rollout/sglang_rollout/sglang_rollout.py
+@@ -1867,12 +1867,20 @@ class SGLangRollout(BaseRollout):
+             tag: weights or kv_cache.
+         """
+         if self.device_mesh["infer_tp"].get_local_rank() == 0 and self.config.free_cache_engine:
++            # CISC-451: resume only what was released. In async mode the TRUST fork skips the initial sleep,
++            # so the first rollout_mode would resume never-released weights and crash SGLang's scheduler.
++            released = getattr(self, "_cisc_released_tags", set())
++            tags = [t for t in tags if t in released]
++            if not tags:
++                return
+             await self._engine.resume_memory_occupation(tags=tags)
++            self._cisc_released_tags = released - set(tags)
+ 
+     async def release(self):
+         """Release weights and kv cache in GPU memory."""
+         if self.device_mesh["infer_tp"].get_local_rank() == 0 and self.config.free_cache_engine:
+             await self._engine.release_memory_occupation(tags=["kv_cache", "weights"])
++            self._cisc_released_tags = {"kv_cache", "weights"}  # CISC-451
+ 
+     async def update_weights(self, weights: Generator[tuple[str, torch.Tensor], None, None], **kwargs):
+         """
+@@ -1956,14 +1964,22 @@ class ServerAdapter(BaseRollout):
+             tag: weights or kv_cache.
+         """
+         if self.device_mesh["infer_tp"].get_local_rank() == 0 and self.config.free_cache_engine:
++            # CISC-451: resume only what was released. In async mode the TRUST fork skips the initial sleep,
++            # so the first rollout_mode would resume never-released weights and crash SGLang's scheduler.
++            released = getattr(self, "_cisc_released_tags", set())
++            tags = [t for t in tags if t in released]
++            if not tags:
++                return
+             await self._init_server_adapter()
+             await self._engine.resume_memory_occupation(tags=tags)
++            self._cisc_released_tags = released - set(tags)
+ 
+     async def release(self):
+         """Release weights and kv cache in GPU memory."""
+         if self.device_mesh["infer_tp"].get_local_rank() == 0 and self.config.free_cache_engine:
+             await self._init_server_adapter()
+             await self._engine.release_memory_occupation(tags=["kv_cache", "weights"])
++            self._cisc_released_tags = {"kv_cache", "weights"}  # CISC-451
+ 
+     async def update_weights(self, weights: Generator[tuple[str, torch.Tensor], None, None], **kwargs):
+         """

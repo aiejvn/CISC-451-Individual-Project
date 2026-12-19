@@ -81,11 +81,15 @@ step_env() {
   patch_trust
   activate_trust
   (cd "$TRUST" && pip_install -r requirements.txt)
-  pip_install -U "huggingface_hub[cli]"
+  pip_install "huggingface_hub[cli]>=0.34,<1.0"  # transformers 4.57 needs hub<1.0
   # Missing from TRUST's requirements.txt but imported on the v3 path (verl agent loop, MCP tools)
   pip_install cachetools "fastmcp<3"
   # ALFWorld in this env too, for src/smoke_trust_embodied.py (additive; no pins change)
-  pip_install -e "$ROOT/external/alfworld"
+  if [ -f "$ROOT/external/alfworld/setup.py" ] || [ -f "$ROOT/external/alfworld/pyproject.toml" ]; then
+    pip_install -e "$ROOT/external/alfworld"
+  else
+    log "skip ALFWorld (submodule not checked out)"
+  fi
 }
 
 step_data() {

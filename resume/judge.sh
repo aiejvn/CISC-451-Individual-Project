@@ -6,7 +6,7 @@ source "${PROJECT_ROOT:-${SLURM_SUBMIT_DIR:-$(pwd)}}/resume/env.sh"
 EP_FILE="${1:?usage: judge.sh <endpoint-file>}"
 
 MODEL="${JUDGE_MODEL:-$ROOT/models/Qwen3-30B-A3B-Instruct-2507}"
-NAME=Qwen/Qwen3-30B-A3B-Instruct-2507
+NAME="${JUDGE_SERVED_NAME:-Qwen/Qwen3-30B-A3B-Instruct-2507}"   # keep JUDGE_MODEL_NAME in sync (written to $EP_FILE)
 TP="${JUDGE_TP:-$(count_gpus)}"
 PORT="$(python -c 'import socket; s=socket.socket(); s.bind(("", 0)); print(s.getsockname()[1])')"
 KEY="$(python -c 'import secrets; print(secrets.token_hex(16))')"

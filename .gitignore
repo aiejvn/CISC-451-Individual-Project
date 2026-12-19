@@ -240,3 +240,8 @@ report/*.blg
 report/*.fdb_latexmk
 report/*.fls
 report/*.pdf
+
+# Links to /workspace and the large data drop (not tracked)
+/data
+/models
+/rorqual-migration/

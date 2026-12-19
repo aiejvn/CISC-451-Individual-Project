@@ -22,6 +22,12 @@ step_eai() {
   uv pip install -q --python "$ROOT/.venv-eai" -e "$EXT/embodied-agent-interface" cmake "huggingface_hub[cli]"
 
   log "Building Fast Downward planner (needed for transition_modeling)"
+  # EAI records FD as a gitlink with no .gitmodules entry, so the folder arrives empty: fetch the pinned commit.
+  if [ ! -f "$FD/build.py" ]; then
+    rmdir "$FD" 2>/dev/null || true
+    git clone -q https://github.com/aibasel/downward.git "$FD"
+    git -C "$FD" checkout -q "$(git -C "$EXT/embodied-agent-interface" ls-tree HEAD "${FD#$EXT/embodied-agent-interface/}" | awk '{print $3}')"
+  fi
   # pip's cmake is too new for FD's minimum-version declaration; the policy override allows it.
   (cd "$FD" && PATH="$ROOT/.venv-eai/bin:$PATH" CMAKE_POLICY_VERSION_MINIMUM=3.5 \
     "$ROOT/.venv-eai/bin/python" build.py release -j"${JOBS:-$(nproc)}")
@@ -35,7 +41,7 @@ step_alfworld() {
   "$ROOT/.venv-alfworld/bin/python" -c "import alfworld.agents.environment; print('alfworld ok')"
 }
 
-git -C "$ROOT" submodule update --init
+git -C "$ROOT" submodule update --init external/alfworld external/embodied-agent-interface  # not TRUST: it carries local patches
 steps=("$@")
 [ ${#steps[@]} -eq 0 ] && steps=(eai alfworld)
 for s in "${steps[@]}"; do "step_$s"; done
