@@ -1,0 +1,24 @@
+{
+  "n_decisions": 200,
+  "parse_failures": 0,
+  "decision_counts": {
+    "A": 8,
+    "B": 191,
+    "C": 0,
+    "D": 1
+  },
+  "decision_accuracy": 0.955,
+  "malformed_tool_calls": 5,
+  "uq_option": {
+    "correct_mean": 0.0082,
+    "incorrect_mean": 0.0924,
+    "gap": 0.0842
+  },
+  "uq_chosen": {
+    "correct_mean": 0.0114,
+    "incorrect_mean": 0.1323,
+    "gap": 0.1209
+  },
+  "model": "/dev/shm/models/Qwen3-4B-Instruct-2507",
+  "seconds": 7884.6
+}

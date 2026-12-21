@@ -1,0 +1,24 @@
+{
+  "n_decisions": 200,
+  "parse_failures": 0,
+  "decision_counts": {
+    "A": 0,
+    "B": 200,
+    "C": 0,
+    "D": 0
+  },
+  "decision_accuracy": 1.0,
+  "malformed_tool_calls": 42,
+  "uq_option": {
+    "correct_mean": 0.0,
+    "incorrect_mean": null,
+    "gap": null
+  },
+  "uq_chosen": {
+    "correct_mean": 0.003,
+    "incorrect_mean": null,
+    "gap": null
+  },
+  "model": "/dev/shm/eval_models/main-step563",
+  "seconds": 6019.3
+}

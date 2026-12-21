@@ -1,0 +1,802 @@
+[
+  {
+    "identifier": "342_2",
+    "llm_output": "{\"WALK\": [\"dining_room\", \"201\"], \"LOOKAT\": [\"television\", \"410\"], \"SWITCHON\": [\"television\", \"410\"]}"
+  },
+  {
+    "identifier": "286_2",
+    "llm_output": "{\"WALK\": [\"cupboard\", \"229\"], \"GRAB\": [\"water_glass\", \"1000\"], \"DRINK\": [\"water_glass\", \"1000\"]}"
+  },
+  {
+    "identifier": "432_1",
+    "llm_output": "{\"WALK\": [\"bathroom\", \"1\"], \"SWITCHON\": [\"floor_lamp\", \"1000\"]}"
+  },
+  {
+    "identifier": "805_1",
+    "llm_output": "{\"WALK\": [\"sink\", \"42\"], \"WASH\": [\"soap\", \"1000\"], \"RINSE\": [\"towel\", \"1001\"]}"
+  },
+  {
+    "identifier": "268_1",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"SIT\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "628_1",
+    "llm_output": "{\"WALK\": [\"novel\", \"1000\"], \"LOOKAT\": [\"novel\", \"1000\"], \"READ\": [\"novel\", \"1000\"]}"
+  },
+  {
+    "identifier": "806_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "479_2",
+    "llm_output": "{\"WALK\": [\"cat\", \"1000\"], \"TOUCH\": [\"cat\", \"1000\"]}"
+  },
+  {
+    "identifier": "508_2",
+    "llm_output": ""
+  },
+  {
+    "identifier": "737_1",
+    "llm_output": "{\"WALK\": [\"bedroom\", \"67\"], \"OPEN\": [\"stereo\", \"1000\"], \"SWITCHON\": [\"stereo\", \"1000\"]}"
+  },
+  {
+    "identifier": "241_1",
+    "llm_output": "{\"WALK\": [\"phone\", \"247\"], \"GRAB\": [\"phone\", \"247\"]}"
+  },
+  {
+    "identifier": "181_1",
+    "llm_output": "{\"WALK\": [\"bed\", \"105\"], \"LIE\": [\"bed\", \"105\"], \"SLEEP\": []}"
+  },
+  {
+    "identifier": "124_1",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"SIT\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "201_2",
+    "llm_output": "{\"WALK\": [\"computer\", \"417\"], \"SWITCHON\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "279_2",
+    "llm_output": "{\"WALK\": [\"cat\", \"1000\"], \"TOUCH\": [\"cat\", \"1000\"]}"
+  },
+  {
+    "identifier": "93_1",
+    "llm_output": "{\"WALK\": [\"bedroom\", \"67\"], \"GRAB\": [\"hair\", \"2000\"], \"PUTBACK\": [\"hair\", \"2000\", \"bedroom\", \"67\"]}"
+  },
+  {
+    "identifier": "986_2",
+    "llm_output": ""
+  },
+  {
+    "identifier": "974_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "672_1",
+    "llm_output": "{\"WALK\": [\"towel\", \"1002\"], \"WASH\": [\"soap\", \"1001\"], \"RINSE\": [\"towel\", \"1002\"]}"
+  },
+  {
+    "identifier": "438_1",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"LIE\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "474_2",
+    "llm_output": "{\"WALK\": [\"phone\", \"247\"], \"GRAB\": [\"phone\", \"247\"]}"
+  },
+  {
+    "identifier": "373_1",
+    "llm_output": "{\"WALK\": [\"computer\", \"417\"], \"SWITCHON\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "856_2",
+    "llm_output": "{\"WALK\": [\"cat\", \"1000\"], \"TOUCH\": [\"cat\", \"1000\"]}"
+  },
+  {
+    "identifier": "1004_2",
+    "llm_output": ""
+  },
+  {
+    "identifier": "491_2",
+    "llm_output": ""
+  },
+  {
+    "identifier": "113_1",
+    "llm_output": "{\"WALK\": [\"cd_player\", \"1000\"], \"OPEN\": [\"cd_player\", \"1000\"], \"SWITCHON\": [\"cd_player\", \"1000\"]}"
+  },
+  {
+    "identifier": "341_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "762_2",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"LIE\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "152_2",
+    "llm_output": ""
+  },
+  {
+    "identifier": "503_2",
+    "llm_output": "{\"WALK\": [\"cd_player\", \"1000\"], \"OPEN\": [\"cd_player\", \"1000\"], \"SWITCHON\": [\"cd_player\", \"1000\"]}"
+  },
+  {
+    "identifier": "589_1",
+    "llm_output": "{\"WALK\": [\"cup\", \"1000\"], \"GRAB\": [\"cup\", \"1000\"], \"DRINK\": [\"water\", \"1001\"]}"
+  },
+  {
+    "identifier": "60_1",
+    "llm_output": "{\"WALK\": [\"laptop\", \"1000\"], \"LOOKAT\": [\"laptop\", \"1000\"], \"SWITCHON\": [\"laptop\", \"1000\"], \"TURNTO\": [\"laptop\", \"1000\"]}"
+  },
+  {
+    "identifier": "650_2",
+    "llm_output": "{\"WALK\": [\"table\", \"226\"], \"OPEN\": [\"dishwasher\", \"1001\"], \"GRAB\": [\"pot\", \"1002\"], \"PUTIN\": [\"pot\", \"1002\", \"dishwasher\"]}"
+  },
+  {
+    "identifier": "570_1",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"SIT\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "31_1",
+    "llm_output": "{\"WALK\": [\"sink\", \"231\"], \"GRAB\": [\"dish_soap\", \"1000\"], \"WASH\": [\"dish_soap\", \"1000\"], \"PUTBACK\": [\"dish_soap\", \"1000\", \"dishrack\", \"1003\"]}"
+  },
+  {
+    "identifier": "787_1",
+    "llm_output": "{\"WALK\": [\"water_glass\", \"1000\"], \"GRAB\": [\"water_glass\", \"1000\"], \"DRINK\": [\"water_glass\", \"1000\"]}"
+  },
+  {
+    "identifier": "332_2",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"SIT\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "80_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "737_2",
+    "llm_output": "{\"WALK\": [\"dining_room\", \"201\"], \"SWITCHON\": [\"light\", \"411\"]}"
+  },
+  {
+    "identifier": "563_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "150_2",
+    "llm_output": "{\"WALK\": [\"light\", \"411\"], \"SWITCHON\": [\"light\", \"411\"]}"
+  },
+  {
+    "identifier": "87_2",
+    "llm_output": "{\"WALK\": [\"laptop\", \"1000\"], \"TYPE\": [\"laptop\", \"1000\"]}"
+  },
+  {
+    "identifier": "595_1",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"LOOKAT\": [\"television\", \"410\"], \"SWITCHON\": [\"television\", \"410\"], \"TURNTO\": [\"television\", \"410\"]}"
+  },
+  {
+    "identifier": "27_2",
+    "llm_output": "{\"WALK\": [\"washing_machine\", \"1001\"], \"SWITCHON\": [\"washing_machine\", \"1001\"], \"OPEN\": [\"washing_machine\", \"1001\"], \"PUTON\": [\"soap\", \"1002\", \"washing_machine\", \"1001\"]}"
+  },
+  {
+    "identifier": "86_1",
+    "llm_output": "{\"WALK\": [\"novel\", \"1000\"], \"LOOKAT\": [\"novel\", \"1000\"], \"READ\": [\"novel\", \"1000\"]}"
+  },
+  {
+    "identifier": "161_1",
+    "llm_output": "{\"WALK\": [\"dining_room\", \"201\"], \"OPEN\": [\"stereo\", \"1000\"], \"SWITCHON\": [\"stereo\", \"1000\"], \"CLOSE\": [\"stereo\", \"1000\"]}"
+  },
+  {
+    "identifier": "562_1",
+    "llm_output": "{\"WALK\": [\"home_office\", \"319\"], \"FIND\": [\"water\", \"1000\"], \"GRAB\": [\"water\", \"1000\"], \"PUTBACK\": [\"water\", \"1001\"]}"
+  },
+  {
+    "identifier": "689_1",
+    "llm_output": "{\"WALK\": [\"toothbrush_holder\", \"1000\"], \"GRAB\": [\"toothbrush\", \"1002\"], \"LOOKAT\": [\"toothbrush\", \"1002\"]}"
+  },
+  {
+    "identifier": "780_1",
+    "llm_output": "{\"WALK\": [\"light\", \"411\"], \"SWITCHON\": [\"light\", \"411\"]}"
+  },
+  {
+    "identifier": "190_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "941_2",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"SIT\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "269_2",
+    "llm_output": "{\"WALK\": [\"bed\", \"105\"], \"LIE\": [\"bed\", \"105\"], \"SLEEP\": []}"
+  },
+  {
+    "identifier": "517_1",
+    "llm_output": "{\"WALK\": [\"sink\", \"42\"], \"WASH\": [\"soap\", \"1000\"]}"
+  },
+  {
+    "identifier": "232_1",
+    "llm_output": "{\"WALK\": [\"computer\", \"417\"], \"SWITCHON\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "473_1",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"SIT\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "850_2",
+    "llm_output": "{\"WALK\": [\"kitchen_cabinet\", \"1000\"], \"GRAB\": [\"water_glass\", \"1001\"], \"DRINK\": [\"water_glass\", \"1001\"]}"
+  },
+  {
+    "identifier": "824_1",
+    "llm_output": "{\"WALK\": [\"computer\", \"417\"], \"TYPE\": [\"computer\", \"417\"], \"SWITCHON\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "407_1",
+    "llm_output": "{\"WALK\": [\"computer\", \"417\"], \"TYPE\": [\"computer\", \"417\"], \"SWITCHON\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "7_1",
+    "llm_output": "{\"WALK\": [\"computer\", \"417\"], \"LOOKAT\": [\"computer\", \"417\"], \"GRAB\": [\"mouse\", \"413\"], \"TURNTO\": [\"computer\", \"417\"], \"SWITCHON\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "204_2",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"LIE\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "693_2",
+    "llm_output": ""
+  },
+  {
+    "identifier": "772_1",
+    "llm_output": "{\"WALK\": [\"bathroom\", \"1\"], \"OPEN\": [\"freezer\", \"289\"], \"SWITCHON\": [\"freezer\", \"289\"]}"
+  },
+  {
+    "identifier": "469_2",
+    "llm_output": "{\"WALK\": [\"cat\", \"1000\"], \"TOUCH\": [\"cat\", \"1000\"]}"
+  },
+  {
+    "identifier": "388_2",
+    "llm_output": "{\"WALK\": [\"cat\", \"1000\"], \"TOUCH\": [\"cat\", \"1000\"]}"
+  },
+  {
+    "identifier": "188_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "195_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "482_2",
+    "llm_output": ""
+  },
+  {
+    "identifier": "297_1",
+    "llm_output": "{\"WALK\": [\"cat\", \"1000\"], \"TOUCH\": [\"cat\", \"1000\"]}"
+  },
+  {
+    "identifier": "788_1",
+    "llm_output": "{\"WALK\": [\"drinking_glass\", \"1001\"], \"GRAB\": [\"drinking_glass\", \"1001\"], \"DRINK\": [\"drinking_glass\", \"1001\"]}"
+  },
+  {
+    "identifier": "742_1",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"SIT\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "988_1",
+    "llm_output": "{\"WALK\": [\"bowl\", \"1001\"], \"GRAB\": [\"bowl\", \"1001\"], \"WASH\": [\"bowl\", \"1001\"]}"
+  },
+  {
+    "identifier": "71_2",
+    "llm_output": ""
+  },
+  {
+    "identifier": "549_2",
+    "llm_output": "{\"RINSE\": [\"soap\", \"1001\"], \"WASH\": [\"soap\", \"1001\"]}"
+  },
+  {
+    "identifier": "381_1",
+    "llm_output": "{\"WALK\": [\"cat\", \"1000\"], \"TOUCH\": [\"cat\", \"1000\"]}"
+  },
+  {
+    "identifier": "91_2",
+    "llm_output": "{\"WALK\": [\"computer\", \"417\"], \"SWITCHON\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "962_1",
+    "llm_output": "{\"WALK\": [\"computer\", \"417\"], \"SWITCHON\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "93_2",
+    "llm_output": "{\"WALK\": [\"computer\", \"417\"], \"SWITCHON\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "339_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "388_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "504_2",
+    "llm_output": ""
+  },
+  {
+    "identifier": "85_2",
+    "llm_output": "{\"WALK\": [\"light\", \"245\"], \"SWITCHON\": [\"light\", \"245\"]}"
+  },
+  {
+    "identifier": "699_1",
+    "llm_output": "{\"WALK\": [\"computer\", \"417\"], \"TYPE\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "101_2",
+    "llm_output": "{\"WALK\": [\"computer\", \"417\"], \"SWITCHON\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "406_2",
+    "llm_output": "{\"WALK\": [\"computer\", \"170\"], \"SWITCHON\": [\"computer\", \"170\"]}"
+  },
+  {
+    "identifier": "394_2",
+    "llm_output": "{\"SWITCHON\": [\"light\", \"245\"], \"WALK\": [\"light\", \"245\"]}"
+  },
+  {
+    "identifier": "6_1",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"SIT\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "411_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "26_1",
+    "llm_output": "{\"WALK\": [\"cup\", \"1000\"], \"GRAB\": [\"cup\", \"1000\"], \"DRINK\": [\"cup\", \"1000\"]}"
+  },
+  {
+    "identifier": "463_2",
+    "llm_output": "{\"WALK\": [\"home_office\", \"319\"], \"OPEN\": [\"stereo\", \"1000\"], \"SWITCHON\": [\"stereo\", \"1000\"], \"CLOSE\": [\"stereo\", \"1000\"]}"
+  },
+  {
+    "identifier": "813_2",
+    "llm_output": "{\"WALK\": [\"bathroom\", \"1\"], \"RINSE\": [\"water\", \"1000\"]}"
+  },
+  {
+    "identifier": "198_1",
+    "llm_output": "{\"WALK\": [\"computer\", \"417\"], \"SWITCHON\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "299_1",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"SIT\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "397_1",
+    "llm_output": "{\"WALK\": [\"bathroom\", \"1\"], \"GRAB\": [\"dish_soap\", \"1000\"], \"WASH\": [\"dish_soap\", \"1000\"]}"
+  },
+  {
+    "identifier": "478_1",
+    "llm_output": "{\"WALK\": [\"toilet\", \"37\"], \"SIT\": [\"toilet\", \"37\"]}"
+  },
+  {
+    "identifier": "317_2",
+    "llm_output": "{\"WALK\": [\"sink\", \"231\"], \"GRAB\": [\"cup\", \"1001\"], \"DRINK\": [\"cup\", \"1001\"]}"
+  },
+  {
+    "identifier": "352_1",
+    "llm_output": "{\"WALK\": [\"phone\", \"247\"], \"GRAB\": [\"phone\", \"247\"]}"
+  },
+  {
+    "identifier": "864_2",
+    "llm_output": "{\"WALK\": [\"bathroom\", \"1\"], \"GRAB\": [\"phone\", \"1000\"], \"LOOKAT\": [\"phone\", \"1000\"]}"
+  },
+  {
+    "identifier": "263_1",
+    "llm_output": "{\"WALK\": [\"bathroom\", \"1\"], \"OPEN\": [\"stereo\", \"1000\"], \"SWITCHON\": [\"stereo\", \"1000\"], \"CLOSE\": [\"stereo\", \"1000\"]}"
+  },
+  {
+    "identifier": "38_1",
+    "llm_output": "{\"WALK\": [\"cat\", \"1000\"], \"TOUCH\": [\"cat\", \"1000\"]}"
+  },
+  {
+    "identifier": "171_2",
+    "llm_output": "{\"WALK\": [\"sink\", \"231\"], \"GRAB\": [\"cup\", \"1000\"], \"DRINK\": [\"cup\", \"1000\"]}"
+  },
+  {
+    "identifier": "826_1",
+    "llm_output": "{\"WALK\": [\"bathroom\", \"1\"], \"SWITCHON\": [\"dishwasher\", \"1000\"], \"CLOSE\": [\"dishwasher\", \"1000\"]}"
+  },
+  {
+    "identifier": "387_1",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"SIT\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "821_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "875_1",
+    "llm_output": "{\"WALK\": [\"bed\", \"105\"], \"SIT\": [\"bed\", \"105\"], \"LIE\": [\"bed\", \"105\"]}"
+  },
+  {
+    "identifier": "657_1",
+    "llm_output": "{\"WALK\": [\"towel\", \"1002\"], \"WASH\": [\"soap\", \"1001\"], \"RINSE\": [\"towel\", \"1002\"]}"
+  },
+  {
+    "identifier": "419_2",
+    "llm_output": "{\"WALK\": [\"table\", \"226\"], \"GRAB\": [\"knife\", \"1003\"], \"PUTBACK\": [\"knife\", \"1003\", \"table\", \"226\"]}"
+  },
+  {
+    "identifier": "1070_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "462_2",
+    "llm_output": "{\"WALK\": [\"bathroom\", \"1\"], \"OPEN\": [\"stereo\", \"1000\"], \"SWITCHON\": [\"stereo\", \"1000\"], \"CLOSE\": [\"stereo\", \"1000\"]}"
+  },
+  {
+    "identifier": "548_2",
+    "llm_output": ""
+  },
+  {
+    "identifier": "819_1",
+    "llm_output": "{\"WALK\": [\"dining_room\", \"201\"], \"LOOKAT\": [\"computer\", \"417\"], \"SWITCHON\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "443_2",
+    "llm_output": "{\"WALK\": [\"dining_room\", \"201\"], \"FIND\": [\"floor_lamp\", \"1000\"], \"SWITCHON\": [\"floor_lamp\", \"1000\"]}"
+  },
+  {
+    "identifier": "46_1",
+    "llm_output": "{\"WALK\": [\"computer\", \"417\"], \"SWITCHON\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "502_1",
+    "llm_output": "{\"WALK\": [\"cat\", \"1000\"], \"TOUCH\": [\"cat\", \"1000\"]}"
+  },
+  {
+    "identifier": "708_1",
+    "llm_output": "{\"WALK\": [\"bathroom\", \"1\"], \"SWITCHON\": [\"light\", \"411\"]}"
+  },
+  {
+    "identifier": "180_1",
+    "llm_output": "{\"WALK\": [\"phone\", \"247\"], \"GRAB\": [\"phone\", \"247\"]}"
+  },
+  {
+    "identifier": "297_2",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"LIE\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "497_1",
+    "llm_output": "{\"WALK\": [\"phone\", \"1000\"], \"GRAB\": [\"phone\", \"1000\"]}"
+  },
+  {
+    "identifier": "503_1",
+    "llm_output": "{\"WALK\": [\"computer\", \"417\"], \"SWITCHON\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "291_1",
+    "llm_output": "{\"WALK\": [\"water_glass\", \"1001\"], \"GRAB\": [\"water_glass\", \"1001\"], \"DRINK\": [\"water_glass\", \"1001\"]}"
+  },
+  {
+    "identifier": "446_2",
+    "llm_output": ""
+  },
+  {
+    "identifier": "624_2",
+    "llm_output": "{\"WALK\": [\"toilet\", \"1000\"], \"SIT\": [\"toilet\", \"1000\"]}"
+  },
+  {
+    "identifier": "11_1",
+    "llm_output": "{\"WALK\": [\"dining_room\", \"201\"], \"FIND\": [\"floor_lamp\", \"1000\"], \"SWITCHON\": [\"floor_lamp\", \"1000\"]}"
+  },
+  {
+    "identifier": "1057_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "196_2",
+    "llm_output": "{\"WALK\": [\"computer\", \"417\"], \"SWITCHON\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "814_1",
+    "llm_output": "{\"WALK\": [\"cupboard\", \"229\"], \"GRAB\": [\"water_glass\", \"1000\"], \"DRINK\": [\"water_glass\", \"1000\"]}"
+  },
+  {
+    "identifier": "896_2",
+    "llm_output": "{\"WALK\": [\"novel\", \"1000\"], \"LOOKAT\": [\"novel\", \"1000\"], \"READ\": [\"novel\", \"1000\"]}"
+  },
+  {
+    "identifier": "837_2",
+    "llm_output": ""
+  },
+  {
+    "identifier": "321_1",
+    "llm_output": "{\"WALK\": [\"water_glass\", \"1000\"], \"SIT\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "1088_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "481_2",
+    "llm_output": ""
+  },
+  {
+    "identifier": "662_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "911_1",
+    "llm_output": "{\"WALK\": [\"dishwasher\", \"1000\"], \"OPEN\": [\"dishwasher\", \"1000\"], \"GRAB\": [\"plate\", \"1002\"], \"PUTBACK\": [\"plate\", \"1002\", \"dishwasher\", \"1000\"], \"SWITCHON\": [\"dishwasher\", \"1000\"]}"
+  },
+  {
+    "identifier": "98_1",
+    "llm_output": "{\"WALK\": [\"television\", \"410\"], \"LOOKAT\": [\"television\", \"410\"], \"SWITCHON\": [\"television\", \"410\"]}"
+  },
+  {
+    "identifier": "331_2",
+    "llm_output": "{\"WALK\": [\"light\", \"411\"], \"SWITCHON\": [\"light\", \"411\"]}"
+  },
+  {
+    "identifier": "604_2",
+    "llm_output": "{\"WALK\": [\"light\", \"1000\"], \"SWITCHON\": [\"light\", \"1000\"]}"
+  },
+  {
+    "identifier": "1083_2",
+    "llm_output": ""
+  },
+  {
+    "identifier": "976_2",
+    "llm_output": ""
+  },
+  {
+    "identifier": "415_1",
+    "llm_output": "{\"WALK\": [\"headset\", \"1000\"], \"GRAB\": [\"headset\", \"1000\"], \"SWITCHON\": [\"phone\", \"247\"]}"
+  },
+  {
+    "identifier": "961_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "222_1",
+    "llm_output": "{\"WALK\": [\"dining_room\", \"201\"], \"SWITCHON\": [\"light\", \"411\"]}"
+  },
+  {
+    "identifier": "292_1",
+    "llm_output": "{\"WALK\": [\"cat\", \"1000\"], \"TOUCH\": [\"cat\", \"1000\"]}"
+  },
+  {
+    "identifier": "3_1",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"SIT\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "995_2",
+    "llm_output": "{\"WALK\": [\"bathroom\", \"1\"], \"GRAB\": [\"soap\", \"1000\"], \"WASH\": [\"soap\", \"1000\"]}"
+  },
+  {
+    "identifier": "490_1",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"SIT\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "305_2",
+    "llm_output": "{\"WALK\": [\"stereo\", \"1000\"], \"OPEN\": [\"stereo\", \"1000\"], \"SWITCHON\": [\"stereo\", \"1000\"], \"CLOSE\": [\"stereo\", \"1000\"]}"
+  },
+  {
+    "identifier": "392_1",
+    "llm_output": "{\"SWITCHON\": [\"light\", \"64\"], \"WALK\": [\"light\", \"64\"]}"
+  },
+  {
+    "identifier": "125_2",
+    "llm_output": "{\"WALK\": [\"light\", \"411\"], \"SWITCHON\": [\"light\", \"411\"], \"PLUGIN\": [\"light\", \"411\"]}"
+  },
+  {
+    "identifier": "360_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "74_1",
+    "llm_output": "{\"WALK\": [\"television\", \"410\"], \"LOOKAT\": [\"television\", \"410\"], \"SWITCHON\": [\"television\", \"410\"]}"
+  },
+  {
+    "identifier": "553_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "349_1",
+    "llm_output": "{\"WALK\": [\"plate\", \"1001\"], \"GRAB\": [\"dish_soap\", \"1000\"], \"WASH\": [\"dish_soap\", \"1000\"]}"
+  },
+  {
+    "identifier": "447_2",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"SIT\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "715_2",
+    "llm_output": "{\"WALK\": [\"light\", \"169\"], \"SWITCHON\": [\"light\", \"169\"], \"PLUGIN\": [\"light\", \"169\"]}"
+  },
+  {
+    "identifier": "327_2",
+    "llm_output": ""
+  },
+  {
+    "identifier": "511_1",
+    "llm_output": "{\"SWITCHON\": [\"light\", \"245\"], \"WALK\": [\"light\", \"245\"]}"
+  },
+  {
+    "identifier": "379_2",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"LIE\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "617_2",
+    "llm_output": ""
+  },
+  {
+    "identifier": "180_2",
+    "llm_output": "{\"WALK\": [\"light\", \"245\"], \"SWITCHON\": [\"light\", \"245\"]}"
+  },
+  {
+    "identifier": "197_2",
+    "llm_output": "{\"WALK\": [\"television\", \"410\"], \"LOOKAT\": [\"television\", \"410\"], \"SWITCHON\": [\"remote_control\", \"1000\"], \"TURNTO\": [\"television\", \"410\"]}"
+  },
+  {
+    "identifier": "120_1",
+    "llm_output": "{\"WALK\": [\"light\", \"245\"], \"SWITCHON\": [\"light\", \"245\"]}"
+  },
+  {
+    "identifier": "996_2",
+    "llm_output": "{\"WALK\": [\"computer\", \"1001\"], \"TYPE\": [\"computer\", \"1001\"]}"
+  },
+  {
+    "identifier": "265_2",
+    "llm_output": "{\"WALK\": [\"phone\", \"1000\"], \"GRAB\": [\"phone\", \"1000\"]}"
+  },
+  {
+    "identifier": "259_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "932_2",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"SIT\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "609_2",
+    "llm_output": "{\"WALK\": [\"bathroom\", \"1\"], \"OPEN\": [\"freezer\", \"289\"], \"SWITCHON\": [\"freezer\", \"289\"]}"
+  },
+  {
+    "identifier": "1064_1",
+    "llm_output": "{\"WALK\": [\"water_glass\", \"1000\"], \"GRAB\": [\"water_glass\", \"1000\"], \"DRINK\": [\"water_glass\", \"1000\"]}"
+  },
+  {
+    "identifier": "442_2",
+    "llm_output": "{\"WALK\": [\"phone\", \"247\"], \"GRAB\": [\"phone\", \"247\"]}"
+  },
+  {
+    "identifier": "59_1",
+    "llm_output": "{\"WALK\": [\"headset\", \"1001\"], \"PUTON\": [\"headset\", \"1001\"]}"
+  },
+  {
+    "identifier": "12_2",
+    "llm_output": "{\"WALK\": [\"cat\", \"1000\"], \"TOUCH\": [\"cat\", \"1000\"]}"
+  },
+  {
+    "identifier": "856_1",
+    "llm_output": "{\"WALK\": [\"bathroom\", \"1\"], \"OPEN\": [\"dishwasher\", \"1000\"], \"GRAB\": [\"plate\", \"1001\"], \"PUTIN\": [\"plate\", \"1001\", \"dishwasher\", \"1000\"], \"SWITCHON\": [\"dishwasher\", \"1000\"]}"
+  },
+  {
+    "identifier": "183_2",
+    "llm_output": "{\"WALK\": [\"water\", \"1002\"], \"FIND\": [\"coffee_filter\", \"1000\"], \"OPEN\": [\"coffe_maker\", \"290\"], \"POUR\": [\"ground_coffee\", \"1001\", \"coffe_maker\", \"290\"]}"
+  },
+  {
+    "identifier": "688_2",
+    "llm_output": "{\"WALK\": [\"novel\", \"1000\"], \"LOOKAT\": [\"novel\", \"1000\"], \"READ\": [\"novel\", \"1000\"]}"
+  },
+  {
+    "identifier": "137_1",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"SIT\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "345_1",
+    "llm_output": "{\"WALK\": [\"light\", \"411\"], \"SWITCHON\": [\"light\", \"411\"]}"
+  },
+  {
+    "identifier": "181_2",
+    "llm_output": "{\"WALK\": [\"water_glass\", \"1000\"], \"GRAB\": [\"water_glass\", \"1000\"], \"DRINK\": [\"water_glass\", \"1000\"]}"
+  },
+  {
+    "identifier": "329_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "313_2",
+    "llm_output": "{\"WALK\": [\"bathroom\", \"1\"], \"GRAB\": [\"toothbrush\", \"1001\"], \"LOOKAT\": [\"toothbrush\", \"1001\"]}"
+  },
+  {
+    "identifier": "409_2",
+    "llm_output": "{\"WALK\": [\"computer\", \"417\"], \"SWITCHON\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "787_2",
+    "llm_output": "{\"WALK\": [\"computer\", \"417\"], \"SWITCHON\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "729_2",
+    "llm_output": "{\"WALK\": [\"shower\", \"36\"]}"
+  },
+  {
+    "identifier": "721_2",
+    "llm_output": "{\"WALK\": [\"coffee_filter\", \"1001\"], \"POUR\": [\"coffee_filter\", \"1001\", \"coffe_maker\", \"290\"]}"
+  },
+  {
+    "identifier": "385_2",
+    "llm_output": "{\"WALK\": [\"cd_player\", \"1000\"], \"OPEN\": [\"cd_player\", \"1000\"], \"SWITCHON\": [\"cd_player\", \"1000\"]}"
+  },
+  {
+    "identifier": "764_2",
+    "llm_output": "{\"WALK\": [\"water\", \"1002\"], \"FIND\": [\"coffee_filter\", \"1000\"], \"OPEN\": [\"coffe_maker\", \"290\"], \"POUR\": [\"ground_coffee\", \"1001\", \"coffe_maker\", \"290\"]}"
+  },
+  {
+    "identifier": "214_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "205_1",
+    "llm_output": "{\"WALK\": [\"light\", \"169\"], \"SWITCHON\": [\"light\", \"169\"]}"
+  },
+  {
+    "identifier": "437_1",
+    "llm_output": "{\"WALK\": [\"cat\", \"1000\"], \"TOUCH\": [\"cat\", \"1000\"]}"
+  },
+  {
+    "identifier": "455_1",
+    "llm_output": "{\"WALK\": [\"couch\", \"352\"], \"SIT\": [\"couch\", \"352\"]}"
+  },
+  {
+    "identifier": "117_1",
+    "llm_output": "{\"WALK\": [\"television\", \"410\"], \"LOOKAT\": [\"television\", \"410\"], \"SWITCHON\": [\"television\", \"410\"]}"
+  },
+  {
+    "identifier": "70_1",
+    "llm_output": "{\"WALK\": [\"phone\", \"1000\"], \"GRAB\": [\"phone\", \"1000\"]}"
+  },
+  {
+    "identifier": "16_2",
+    "llm_output": ""
+  },
+  {
+    "identifier": "1073_1",
+    "llm_output": ""
+  },
+  {
+    "identifier": "258_2",
+    "llm_output": "{\"WALK\": [\"sink\", \"231\"], \"WASH\": [\"soap\", \"1000\"]}"
+  },
+  {
+    "identifier": "287_1",
+    "llm_output": "{\"WALK\": [\"cat\", \"1000\"], \"TOUCH\": [\"cat\", \"1000\"]}"
+  },
+  {
+    "identifier": "175_2",
+    "llm_output": "{\"WALK\": [\"sink\", \"231\"], \"GRAB\": [\"cup\", \"1000\"], \"DRINK\": [\"cup\", \"1000\"]}"
+  },
+  {
+    "identifier": "298_2",
+    "llm_output": ""
+  },
+  {
+    "identifier": "311_1",
+    "llm_output": "{\"WALK\": [\"bathroom\", \"1\"], \"SWITCHON\": [\"floor_lamp\", \"1000\"]}"
+  },
+  {
+    "identifier": "115_2",
+    "llm_output": "{\"WALK\": [\"computer\", \"417\"], \"TYPE\": [\"computer\", \"417\"], \"SWITCHON\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "392_2",
+    "llm_output": "{\"WALK\": [\"pot\", \"1001\"], \"OPEN\": [\"oven\", \"295\"], \"SWITCHON\": [\"oven\", \"295\"], \"CLOSE\": [\"oven\", \"295\"]}"
+  },
+  {
+    "identifier": "719_2",
+    "llm_output": "{\"WALK\": [\"computer\", \"417\"], \"SWITCHON\": [\"computer\", \"417\"]}"
+  },
+  {
+    "identifier": "928_2",
+    "llm_output": "{\"WALK\": [\"bathroom\", \"1\"], \"WASH\": [\"sink\", \"42\"]}"
+  }
+]

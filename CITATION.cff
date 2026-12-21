@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Does Uncertainty-Aligned RL Transfer to Embodied Agents? Extending TRUST to Embodied Tool-Calling Decisions"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Kevin
+repository-code: "https://github.com/aiejvn/CISC-451-Individual-Project"
+license: Apache-2.0
+date-released: 2026-12-21
