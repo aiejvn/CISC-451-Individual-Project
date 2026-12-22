@@ -1,0 +1,1663 @@
+{
+    "342_2": {
+        "executable": false,
+        "actions": [
+            "[WALK] <dining_room> (201)",
+            "[LOOKAT] <television> (410)",
+            "[SWITCHON] <television> (410)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[LOOKAT] <television> (410)"
+    },
+    "286_2": {
+        "executable": false,
+        "actions": [
+            "[WALK] <cupboard> (229)",
+            "[GRAB] <water_glass> (1000)",
+            "[DRINK] <water_glass> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[GRAB] <water_glass> (1000)"
+    },
+    "432_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <bathroom> (1)",
+            "[SWITCHON] <floor_lamp> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[SWITCHON] <floor_lamp> (1000)"
+    },
+    "805_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <sink> (42)",
+            "[WASH] <soap> (1000)",
+            "[RINSE] <towel> (1001)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "268_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[SIT] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "628_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <novel> (1000)",
+            "[LOOKAT] <novel> (1000)",
+            "[READ] <novel> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[LOOKAT] <novel> (1000)"
+    },
+    "806_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "479_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <cat> (1000)",
+            "[TOUCH] <cat> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "508_2": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "737_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <bedroom> (67)",
+            "[OPEN] <stereo> (1000)",
+            "[SWITCHON] <stereo> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[OPEN] <stereo> (1000)"
+    },
+    "241_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <phone> (247)",
+            "[GRAB] <phone> (247)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "181_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <bed> (105)",
+            "[LIE] <bed> (105)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "124_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[SIT] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "201_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (417)",
+            "[SWITCHON] <computer> (417)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "279_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <cat> (1000)",
+            "[TOUCH] <cat> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "93_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <bedroom> (67)",
+            "[GRAB] <hair> (2000)",
+            "[PUTBACK] <hair> (2000) <bedroom> (67)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[GRAB] <hair> (2000)"
+    },
+    "986_2": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "974_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "672_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <towel> (1002)",
+            "[WASH] <soap> (1001)",
+            "[RINSE] <towel> (1002)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[WASH] <soap> (1001)"
+    },
+    "438_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[LIE] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "474_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <phone> (247)",
+            "[GRAB] <phone> (247)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "373_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (417)",
+            "[SWITCHON] <computer> (417)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "856_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <cat> (1000)",
+            "[TOUCH] <cat> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "1004_2": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "113_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <cd_player> (1000)",
+            "[OPEN] <cd_player> (1000)",
+            "[SWITCHON] <cd_player> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "762_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[LIE] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "152_2": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "503_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <cd_player> (1000)",
+            "[OPEN] <cd_player> (1000)",
+            "[SWITCHON] <cd_player> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "589_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <cup> (1000)",
+            "[GRAB] <cup> (1000)",
+            "[DRINK] <water> (1001)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[DRINK] <water> (1001)"
+    },
+    "60_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <laptop> (1000)",
+            "[LOOKAT] <laptop> (1000)",
+            "[SWITCHON] <laptop> (1000)",
+            "[TURNTO] <laptop> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[LOOKAT] <laptop> (1000)"
+    },
+    "570_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[SIT] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "31_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <sink> (231)",
+            "[GRAB] <dish_soap> (1000)",
+            "[WASH] <dish_soap> (1000)",
+            "[PUTBACK] <dish_soap> (1000) <dishrack> (1003)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "787_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <water_glass> (1000)",
+            "[GRAB] <water_glass> (1000)",
+            "[DRINK] <water_glass> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "332_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[SIT] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "80_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "737_2": {
+        "executable": false,
+        "actions": [
+            "[WALK] <dining_room> (201)",
+            "[SWITCHON] <light> (411)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[SWITCHON] <light> (411)"
+    },
+    "563_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "150_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <light> (411)",
+            "[SWITCHON] <light> (411)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "87_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <laptop> (1000)",
+            "[TYPE] <laptop> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "595_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[LOOKAT] <television> (410)",
+            "[SWITCHON] <television> (410)",
+            "[TURNTO] <television> (410)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[LOOKAT] <television> (410)"
+    },
+    "86_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <novel> (1000)",
+            "[LOOKAT] <novel> (1000)",
+            "[READ] <novel> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[LOOKAT] <novel> (1000)"
+    },
+    "161_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <dining_room> (201)",
+            "[OPEN] <stereo> (1000)",
+            "[SWITCHON] <stereo> (1000)",
+            "[CLOSE] <stereo> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[OPEN] <stereo> (1000)"
+    },
+    "562_1": {
+        "executable": false,
+        "actions": [
+            {
+                "WALK": [
+                    "home_office",
+                    "319"
+                ]
+            },
+            {
+                "FIND": [
+                    "water",
+                    "1000"
+                ]
+            },
+            {
+                "GRAB": [
+                    "water",
+                    "1000"
+                ]
+            },
+            {
+                "PUTBACK": [
+                    "water",
+                    "1001"
+                ]
+            }
+        ],
+        "error_type": "hallucination error",
+        "error_action": null
+    },
+    "689_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <toothbrush_holder> (1000)",
+            "[GRAB] <toothbrush> (1002)",
+            "[LOOKAT] <toothbrush> (1002)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[LOOKAT] <toothbrush> (1002)"
+    },
+    "780_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <light> (411)",
+            "[SWITCHON] <light> (411)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "941_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[SIT] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "269_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <bed> (105)",
+            "[LIE] <bed> (105)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "517_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <sink> (42)",
+            "[WASH] <soap> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "232_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (417)",
+            "[SWITCHON] <computer> (417)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "473_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[SIT] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "850_2": {
+        "executable": false,
+        "actions": [
+            "[WALK] <kitchen_cabinet> (1000)",
+            "[GRAB] <water_glass> (1001)",
+            "[DRINK] <water_glass> (1001)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[GRAB] <water_glass> (1001)"
+    },
+    "824_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (417)",
+            "[TYPE] <computer> (417)",
+            "[SWITCHON] <computer> (417)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "407_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (417)",
+            "[TYPE] <computer> (417)",
+            "[SWITCHON] <computer> (417)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "204_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[LIE] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "693_2": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "772_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <bathroom> (1)",
+            "[OPEN] <freezer> (289)",
+            "[SWITCHON] <freezer> (289)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[OPEN] <freezer> (289)"
+    },
+    "469_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <cat> (1000)",
+            "[TOUCH] <cat> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "388_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <cat> (1000)",
+            "[TOUCH] <cat> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "195_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "482_2": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "297_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <cat> (1000)",
+            "[TOUCH] <cat> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "788_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <drinking_glass> (1001)",
+            "[GRAB] <drinking_glass> (1001)",
+            "[DRINK] <drinking_glass> (1001)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[GRAB] <drinking_glass> (1001)"
+    },
+    "742_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[SIT] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "988_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <bowl> (1001)",
+            "[GRAB] <bowl> (1001)",
+            "[WASH] <bowl> (1001)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "549_2": {
+        "executable": false,
+        "actions": [
+            "[RINSE] <soap> (1001)",
+            "[WASH] <soap> (1001)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[RINSE] <soap> (1001)"
+    },
+    "381_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <cat> (1000)",
+            "[TOUCH] <cat> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "91_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (417)",
+            "[SWITCHON] <computer> (417)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "962_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (417)",
+            "[SWITCHON] <computer> (417)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "93_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (417)",
+            "[SWITCHON] <computer> (417)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "339_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "388_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "504_2": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "85_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <light> (245)",
+            "[SWITCHON] <light> (245)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "699_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (417)",
+            "[TYPE] <computer> (417)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "101_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (417)",
+            "[SWITCHON] <computer> (417)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "406_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (170)",
+            "[SWITCHON] <computer> (170)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "394_2": {
+        "executable": false,
+        "actions": [
+            "[SWITCHON] <light> (245)",
+            "[WALK] <light> (245)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[SWITCHON] <light> (245)"
+    },
+    "6_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[SIT] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "411_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "26_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <cup> (1000)",
+            "[GRAB] <cup> (1000)",
+            "[DRINK] <cup> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[WALK] <cup> (1000)"
+    },
+    "463_2": {
+        "executable": false,
+        "actions": [
+            "[WALK] <home_office> (319)",
+            "[OPEN] <stereo> (1000)",
+            "[SWITCHON] <stereo> (1000)",
+            "[CLOSE] <stereo> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[OPEN] <stereo> (1000)"
+    },
+    "813_2": {
+        "executable": false,
+        "actions": [
+            "[WALK] <bathroom> (1)",
+            "[RINSE] <water> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[RINSE] <water> (1000)"
+    },
+    "198_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (417)",
+            "[SWITCHON] <computer> (417)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "299_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[SIT] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "397_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <bathroom> (1)",
+            "[GRAB] <dish_soap> (1000)",
+            "[WASH] <dish_soap> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[GRAB] <dish_soap> (1000)"
+    },
+    "478_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <toilet> (37)",
+            "[SIT] <toilet> (37)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "317_2": {
+        "executable": false,
+        "actions": [
+            "[WALK] <sink> (231)",
+            "[GRAB] <cup> (1001)",
+            "[DRINK] <cup> (1001)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[GRAB] <cup> (1001)"
+    },
+    "352_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <phone> (247)",
+            "[GRAB] <phone> (247)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "864_2": {
+        "executable": false,
+        "actions": [
+            "[WALK] <bathroom> (1)",
+            "[GRAB] <phone> (1000)",
+            "[LOOKAT] <phone> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[GRAB] <phone> (1000)"
+    },
+    "263_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <bathroom> (1)",
+            "[OPEN] <stereo> (1000)",
+            "[SWITCHON] <stereo> (1000)",
+            "[CLOSE] <stereo> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[OPEN] <stereo> (1000)"
+    },
+    "38_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <cat> (1000)",
+            "[TOUCH] <cat> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "171_2": {
+        "executable": false,
+        "actions": [
+            "[WALK] <sink> (231)",
+            "[GRAB] <cup> (1000)",
+            "[DRINK] <cup> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[GRAB] <cup> (1000)"
+    },
+    "387_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[SIT] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "821_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "875_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <bed> (105)",
+            "[SIT] <bed> (105)",
+            "[LIE] <bed> (105)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "657_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <towel> (1002)",
+            "[WASH] <soap> (1001)",
+            "[RINSE] <towel> (1002)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[WASH] <soap> (1001)"
+    },
+    "1070_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "462_2": {
+        "executable": false,
+        "actions": [
+            "[WALK] <bathroom> (1)",
+            "[OPEN] <stereo> (1000)",
+            "[SWITCHON] <stereo> (1000)",
+            "[CLOSE] <stereo> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[OPEN] <stereo> (1000)"
+    },
+    "548_2": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "819_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <dining_room> (201)",
+            "[LOOKAT] <computer> (417)",
+            "[SWITCHON] <computer> (417)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[LOOKAT] <computer> (417)"
+    },
+    "443_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <dining_room> (201)",
+            "[FIND] <floor_lamp> (1000)",
+            "[SWITCHON] <floor_lamp> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "46_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (417)",
+            "[SWITCHON] <computer> (417)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "502_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <cat> (1000)",
+            "[TOUCH] <cat> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "708_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <bathroom> (1)",
+            "[SWITCHON] <light> (411)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[SWITCHON] <light> (411)"
+    },
+    "180_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <phone> (247)",
+            "[GRAB] <phone> (247)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[WALK] <phone> (247)"
+    },
+    "297_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[LIE] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "497_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <phone> (1000)",
+            "[GRAB] <phone> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "503_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (417)",
+            "[SWITCHON] <computer> (417)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "291_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <water_glass> (1001)",
+            "[GRAB] <water_glass> (1001)",
+            "[DRINK] <water_glass> (1001)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "624_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <toilet> (1000)",
+            "[SIT] <toilet> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "11_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <dining_room> (201)",
+            "[FIND] <floor_lamp> (1000)",
+            "[SWITCHON] <floor_lamp> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "1057_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "196_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (417)",
+            "[SWITCHON] <computer> (417)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "814_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <cupboard> (229)",
+            "[GRAB] <water_glass> (1000)",
+            "[DRINK] <water_glass> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[GRAB] <water_glass> (1000)"
+    },
+    "896_2": {
+        "executable": false,
+        "actions": [
+            "[WALK] <novel> (1000)",
+            "[LOOKAT] <novel> (1000)",
+            "[READ] <novel> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[LOOKAT] <novel> (1000)"
+    },
+    "837_2": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "321_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <water_glass> (1000)",
+            "[SIT] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "1088_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "481_2": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "662_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "98_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <television> (410)",
+            "[LOOKAT] <television> (410)",
+            "[SWITCHON] <television> (410)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[LOOKAT] <television> (410)"
+    },
+    "331_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <light> (411)",
+            "[SWITCHON] <light> (411)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "604_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <light> (1000)",
+            "[SWITCHON] <light> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "1083_2": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "976_2": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "415_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <headset> (1000)",
+            "[GRAB] <headset> (1000)",
+            "[SWITCHON] <phone> (247)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[SWITCHON] <phone> (247)"
+    },
+    "961_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "222_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <dining_room> (201)",
+            "[SWITCHON] <light> (411)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[SWITCHON] <light> (411)"
+    },
+    "292_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <cat> (1000)",
+            "[TOUCH] <cat> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "3_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[SIT] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "995_2": {
+        "executable": false,
+        "actions": [
+            "[WALK] <bathroom> (1)",
+            "[GRAB] <soap> (1000)",
+            "[WASH] <soap> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[GRAB] <soap> (1000)"
+    },
+    "490_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[SIT] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "305_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <stereo> (1000)",
+            "[OPEN] <stereo> (1000)",
+            "[SWITCHON] <stereo> (1000)",
+            "[CLOSE] <stereo> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "392_1": {
+        "executable": false,
+        "actions": [
+            "[SWITCHON] <light> (64)",
+            "[WALK] <light> (64)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[SWITCHON] <light> (64)"
+    },
+    "125_2": {
+        "executable": false,
+        "actions": [
+            {
+                "WALK": [
+                    "light",
+                    "411"
+                ]
+            },
+            {
+                "SWITCHON": [
+                    "light",
+                    "411"
+                ]
+            },
+            {
+                "PLUGIN": [
+                    "light",
+                    "411"
+                ]
+            }
+        ],
+        "error_type": "hallucination error",
+        "error_action": null
+    },
+    "360_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "74_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <television> (410)",
+            "[LOOKAT] <television> (410)",
+            "[SWITCHON] <television> (410)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[LOOKAT] <television> (410)"
+    },
+    "553_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "349_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <plate> (1001)",
+            "[GRAB] <dish_soap> (1000)",
+            "[WASH] <dish_soap> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[GRAB] <dish_soap> (1000)"
+    },
+    "447_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[SIT] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "715_2": {
+        "executable": false,
+        "actions": [
+            {
+                "WALK": [
+                    "light",
+                    "169"
+                ]
+            },
+            {
+                "SWITCHON": [
+                    "light",
+                    "169"
+                ]
+            },
+            {
+                "PLUGIN": [
+                    "light",
+                    "169"
+                ]
+            }
+        ],
+        "error_type": "hallucination error",
+        "error_action": null
+    },
+    "511_1": {
+        "executable": false,
+        "actions": [
+            "[SWITCHON] <light> (245)",
+            "[WALK] <light> (245)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[SWITCHON] <light> (245)"
+    },
+    "379_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[LIE] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "617_2": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "180_2": {
+        "executable": false,
+        "actions": [
+            "[WALK] <light> (245)",
+            "[SWITCHON] <light> (245)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[WALK] <light> (245)"
+    },
+    "197_2": {
+        "executable": false,
+        "actions": [
+            "[WALK] <television> (410)",
+            "[LOOKAT] <television> (410)",
+            "[SWITCHON] <remote_control> (1000)",
+            "[TURNTO] <television> (410)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[LOOKAT] <television> (410)"
+    },
+    "120_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <light> (245)",
+            "[SWITCHON] <light> (245)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "996_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (1001)",
+            "[TYPE] <computer> (1001)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "265_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <phone> (1000)",
+            "[GRAB] <phone> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "259_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "932_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[SIT] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "609_2": {
+        "executable": false,
+        "actions": [
+            "[WALK] <bathroom> (1)",
+            "[OPEN] <freezer> (289)",
+            "[SWITCHON] <freezer> (289)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[OPEN] <freezer> (289)"
+    },
+    "1064_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <water_glass> (1000)",
+            "[GRAB] <water_glass> (1000)",
+            "[DRINK] <water_glass> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "442_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <phone> (247)",
+            "[GRAB] <phone> (247)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "59_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <headset> (1001)",
+            "[PUTON] <headset> (1001)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[PUTON] <headset> (1001)"
+    },
+    "12_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <cat> (1000)",
+            "[TOUCH] <cat> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "688_2": {
+        "executable": false,
+        "actions": [
+            "[WALK] <novel> (1000)",
+            "[LOOKAT] <novel> (1000)",
+            "[READ] <novel> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[LOOKAT] <novel> (1000)"
+    },
+    "137_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[SIT] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "345_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <light> (411)",
+            "[SWITCHON] <light> (411)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "181_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <water_glass> (1000)",
+            "[GRAB] <water_glass> (1000)",
+            "[DRINK] <water_glass> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "329_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "313_2": {
+        "executable": false,
+        "actions": [
+            "[WALK] <bathroom> (1)",
+            "[GRAB] <toothbrush> (1001)",
+            "[LOOKAT] <toothbrush> (1001)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[GRAB] <toothbrush> (1001)"
+    },
+    "409_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (417)",
+            "[SWITCHON] <computer> (417)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "787_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (417)",
+            "[SWITCHON] <computer> (417)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "729_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <shower> (36)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "385_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <cd_player> (1000)",
+            "[OPEN] <cd_player> (1000)",
+            "[SWITCHON] <cd_player> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "214_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "205_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <light> (169)",
+            "[SWITCHON] <light> (169)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "437_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <cat> (1000)",
+            "[TOUCH] <cat> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "455_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <couch> (352)",
+            "[SIT] <couch> (352)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "117_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <television> (410)",
+            "[LOOKAT] <television> (410)",
+            "[SWITCHON] <television> (410)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[LOOKAT] <television> (410)"
+    },
+    "70_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <phone> (1000)",
+            "[GRAB] <phone> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "16_2": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "1073_1": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "258_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <sink> (231)",
+            "[WASH] <soap> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "287_1": {
+        "executable": true,
+        "actions": [
+            "[WALK] <cat> (1000)",
+            "[TOUCH] <cat> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "175_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <sink> (231)",
+            "[GRAB] <cup> (1000)",
+            "[DRINK] <cup> (1000)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "298_2": {
+        "executable": false,
+        "actions": [],
+        "error_type": "parsing error",
+        "error_action": null
+    },
+    "311_1": {
+        "executable": false,
+        "actions": [
+            "[WALK] <bathroom> (1)",
+            "[SWITCHON] <floor_lamp> (1000)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[SWITCHON] <floor_lamp> (1000)"
+    },
+    "115_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (417)",
+            "[TYPE] <computer> (417)",
+            "[SWITCHON] <computer> (417)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "392_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <pot> (1001)",
+            "[OPEN] <oven> (295)",
+            "[SWITCHON] <oven> (295)",
+            "[CLOSE] <oven> (295)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "719_2": {
+        "executable": true,
+        "actions": [
+            "[WALK] <computer> (417)",
+            "[SWITCHON] <computer> (417)"
+        ],
+        "error_type": null,
+        "error_action": null
+    },
+    "928_2": {
+        "executable": false,
+        "actions": [
+            "[WALK] <bathroom> (1)",
+            "[WASH] <sink> (42)"
+        ],
+        "error_type": "missing_step",
+        "error_action": "[WASH] <sink> (42)"
+    }
+}
