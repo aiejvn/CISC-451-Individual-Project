@@ -7,7 +7,8 @@ outputs. Grouped by report section. The generated tables and the figure are writ
 repeated here. Standard library only; the balanced-set row counts also need pyarrow (skipped without it).
 
 Not computed from data/: the ALFWorld and EAI rows of Table tab:data (from the public benchmarks) and the step count and
-GPU-hours of Appendix tab:train (from training logs, not shipped).
+GPU-hours of Appendix tab:train (from training logs, not shipped). The other tab:train values come from
+train/base_config.yaml.
 """
 from __future__ import annotations
 
@@ -98,17 +99,16 @@ def results(D: Data):
              for k in ("train", "train_split_val", "val")}
         yield S, "balanced training / held-out / validation conversations", f"{n['train']:,} / {n['train_split_val']} / {n['val']}"
 
-    # --- Training configuration (Appendix tab:train)
+    # --- Training configuration (Appendix tab:train), from the 2x H200 training setup in train/
     S = "Training configuration (tab:train)"
-    cfg = (D.root / "training/job_config.yaml").read_text()
+    cfg = (D.root.parent / "train/base_config.yaml").read_text()
 
     def c(k):
         return re.search(rf"^\s*{k}: '?([^'\n]+)'?$", cfg, re.M).group(1)
-    yield S, "policy / judge", f"{c('MODEL_PATH').rsplit('/', 1)[-1]} / {c('JUDGE_MODEL_NAME')}"
     yield S, "prompts per step x rollouts", f"{c('TRAIN_BATCH_SIZE')} x {c('ROLLOUT_N')}"
     yield S, "learning rate / KL coefficient", f"{c('LR')} / {c('KL_LOSS_COEF')}"
     yield S, "max prompt / response tokens", f"{c('MAX_PROMPT_LENGTH')} / {c('MAX_RESPONSE_LENGTH')}"
-    yield S, "judge verdict cap (tokens) / epochs / GPUs", f"{c('CHECK_MAX_TOKENS')} / {c('TOTAL_EPOCHS')} / {c('NUM_GPUS_PER_NODE')}"
+    yield S, "judge verdict cap (tokens) / epochs", f"{c('CHECK_MAX_TOKENS')} / {c('TOTAL_EPOCHS')}"
 
     # --- Embodied evaluation protocol
     S = "Embodied evaluation protocol"

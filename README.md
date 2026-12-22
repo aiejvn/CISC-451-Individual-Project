@@ -43,7 +43,7 @@ Output is deterministic, and the figure carries no timestamp.
 | Results quoted in the text; unscored EAI tasks (appendix) | `reproduced/paper_numbers.txt` | all of the above |
 | Table `tab:data`, CM2 column; label counts in the text | `reproduced/paper_numbers.txt` | `data/training/` |
 | Table `tab:data`, ALFWorld and EAI columns | not reproduced | the public ALFWorld and EAI benchmarks |
-| Table `tab:train` (training configuration) | `reproduced/paper_numbers.txt` | `data/training/job_config.yaml`; step count and GPU-hours are not reproduced (training logs, not included) |
+| Table `tab:train` (training configuration) | `reproduced/paper_numbers.txt` | `train/base_config.yaml`; step count and GPU-hours are not reproduced (training logs, not included) |
 
 ## Layout
 
@@ -82,7 +82,6 @@ The records contain prompts from ALFWorld and EAI, and model outputs.
 | `cm2_aug_only_balanced_train_split_val.parquet` | 64 conversations | held out from the balanced set |
 | `cm2_aug_only_balanced_val.parquet` | 310 conversations | validation set |
 | `cm2_labeled_keyturns.jsonl` | 8,129 conversations | the labeled set before balancing, reduced to each conversation's checklist count and key-turn labels (the full file is 113 MB) |
-| `job_config.yaml` | | the training run's configuration (a local server URL and API key redacted) |
 
 Each parquet row has these columns:
 - `messages`, `tools`: the conversation and its tool schemas (JSON strings).
@@ -92,6 +91,18 @@ Each parquet row has these columns:
 The training set has 9,168 labeled key turns. When2Call data was not mixed in. To read the files, use e.g. `pandas.read_parquet` (needs `pyarrow`); `src/reproduce.py` does not use them.
 
 Model weights and training logs are not included.
+
+## Training
+
+`train/train_2xh200.sh` trains Qwen3-8B with TRUST GRPO or with outcome-only GRPO, on one node with 2× NVIDIA H200. GPU 0 runs the policy (training and rollouts), and GPU 1 runs the Qwen3-30B-A3B-Instruct-2507 FP8 judge. Both runs use the shipped `data/training/` set and the configuration in `train/base_config.yaml`.
+
+```bash
+bash train/train_2xh200.sh setup     # clone TRUST at the pinned commit, apply train/trust.patch, download models
+bash train/train_2xh200.sh trust     # TRUST GRPO: checklist reward + key-turn decision reward
+bash train/train_2xh200.sh outcome   # outcome-only GRPO: checklist reward only
+```
+
+The script needs a Python environment with TRUST's requirements, SGLang and the Hugging Face CLI. `train/trust.patch` holds every change our run made to the TRUST code. Outputs go to `outputs/`.
 
 ## License
 

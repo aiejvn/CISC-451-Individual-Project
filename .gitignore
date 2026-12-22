@@ -3,5 +3,7 @@ __pycache__/
 .venv/
 /reproduced/
 /paper/
-/runpod-outputs/
 /research-archive/
+/external/
+/models/
+/outputs/

@@ -1,0 +1,53 @@
+# TRUST v3 GRPO training config, as used for the report's run (one epoch on the balanced CM2 set).
+# Paths use __ROOT__ (the repo root); train/train_2xh200.sh fills them in and sets the GPU layout, model paths,
+# judge endpoint and reward mode. Values follow TRUST's released configuration except ROLLOUT_N (16 -> 8).
+job:
+  target: v3_cm2_aug_grpo
+train:
+  TRAIN_OUTPUT_ROOT: __ROOT__/outputs/trust
+  WHEN2CALL_INPUT_FILE: __ROOT__/external/TRUST/data/when2call_official/train/when2call_train_pref.jsonl
+  WHEN2CALL_OUTPUT_FILE: __ROOT__/outputs/trust/data/when2call_v3.parquet
+  # The labeled CM2 inputs point at the shipped training data, so TRUST's data stage finds them and skips
+  # labeling; the trainer reads TRAIN_FILE / VAL_FILE directly. The rebuilt copies go to outputs/ and are unused.
+  CM2_INPUT_FILE: __ROOT__/data/training/cm2_aug_only_balanced_train.parquet
+  CM2_VAL_INPUT_FILE: __ROOT__/data/training/cm2_aug_only_balanced_val.parquet
+  CM2_AUG_OUTPUT_FILE: __ROOT__/data/training/cm2_aug_only_balanced_train.parquet
+  CM2_VAL_AUG_OUTPUT_FILE: __ROOT__/data/training/cm2_aug_only_balanced_val.parquet
+  CM2_AUG_BALANCED_OUTPUT_FILE: __ROOT__/outputs/trust/data/rebuilt_train.parquet
+  CM2_AUG_BALANCED_VAL_OUTPUT_FILE: __ROOT__/outputs/trust/data/rebuilt_val.parquet
+  TRAIN_FILE: __ROOT__/data/training/cm2_aug_only_balanced_train.parquet
+  VAL_FILE: __ROOT__/data/training/cm2_aug_only_balanced_val.parquet
+  SKIP_CM2_LABELING: 1
+  LABEL_MODEL_NAME: Qwen/Qwen3-30B-A3B-Instruct-2507
+  LABEL_BASE_URL: http://unused/v1
+  ROLLOUT_OUTPUT_ROOT: __ROOT__/outputs/trust
+  TRAIN_BATCH_SIZE: 8
+  TOTAL_EPOCHS: 1
+  PPO_MINI_BATCH_SIZE: 128
+  PPO_MICRO_BATCH_SIZE_PER_GPU: 1
+  LOG_PROB_MICRO_BATCH_SIZE_PER_GPU: 1
+  LR: 3e-6
+  KL_LOSS_COEF: 0.001
+  OBJECT_STORE_MEMORY: 17179869184
+  AGENT_NUM_WORKERS: 8
+  ROLLOUT_MAX_NUM_SEQS: 128
+  ROLLOUT_MAX_BATCHED_TOKENS: 65536
+  ROLLOUT_N: 8
+  MAX_PROMPT_LENGTH: 3072
+  MAX_RESPONSE_LENGTH: 2048
+  MAX_PARALLEL_CALLS: 32
+  JUDGE_SEMAPHORE_SIZE: '32'
+  CHECKLIST_STEP_BATCH_SIZE: 2
+  CHECK_MAX_TOKENS: '512'
+  SAVE_FREQ: '25'
+  TEST_FREQ: '576'
+  MAX_CKPT_TO_KEEP: 1
+  ACTOR_PARAM_OFFLOAD: 'True'
+  ACTOR_OPTIMIZER_OFFLOAD: 'True'
+  REF_PARAM_OFFLOAD: 'True'
+  FREE_CACHE_ENGINE: 'True'
+  STRICT_TOOL_SUCCESS: 0
+  TRAINER_LOGGER: '[console,tensorboard]'
+paths:
+  output_root: __ROOT__/outputs/trust
+  log_root: __ROOT__/outputs/trust/logs
